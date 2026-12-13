@@ -3,7 +3,7 @@ export const PROJECTS = [
     id: "human-ai-decision-platform",
     title: "Human-AI Decision Experiment Platform",
     subtitle: "Full-Stack Experiment Platform | Real-Time WebSockets & PostgreSQL",
-    category: "Full-Stack & AI",
+    categories: ["Full-Stack & AI", "Full-Stack & Web", "Backend & Data"],
     featured: true,
     inProgress: false,
     shortDesc: "Interactive multi-round experiment platform for studying human and AI group decision-making, featuring real-time WebSocket discussions, voting phases, and persistent session tracking.",
@@ -23,7 +23,7 @@ export const PROJECTS = [
     id: "human-ai-interaction-lab",
     title: "Human AI Interaction Lab",
     subtitle: "Full-Stack Web Application | Interactive AI Interface",
-    category: "Frontend & Web",
+    categories: ["Frontend & Web", "Full-Stack & AI"],
     featured: true,
     inProgress: false,
     shortDesc: "Advanced web application exploring human-AI interaction dynamics, featuring modern UI components and responsive workflows.",
@@ -42,7 +42,7 @@ export const PROJECTS = [
     id: "ai-coding-tutorial",
     title: "AI Coding Tutorial Platform",
     subtitle: "Currently Building | Interactive AI Education & Developer Platform",
-    category: "Generative AI",
+    categories: ["Generative AI", "Full-Stack & AI"],
     featured: true,
     inProgress: true,
     shortDesc: "Currently building an interactive AI-powered coding tutorial and learning platform designed to make programming concepts accessible through guided explanations, structured lessons, and intelligent code assistance.",
@@ -62,7 +62,7 @@ export const PROJECTS = [
     id: "cardiac-segmentation",
     title: "Transformer-Based Cardiac Image Segmentation",
     subtitle: "Bachelor's Thesis | Deep Learning | Medical Image Analysis",
-    category: "AI & Deep Learning",
+    categories: ["AI & Deep Learning", "Computer Vision"],
     featured: false,
     inProgress: false,
     shortDesc: "Investigated modern Transformer-based deep learning architectures for automated anatomical structure segmentation on cardiac catheterization image datasets.",
@@ -82,7 +82,7 @@ export const PROJECTS = [
     id: "comic-generation",
     title: "Web-Based Automated Comic Generation",
     subtitle: "Generative AI | Stable Diffusion",
-    category: "Generative AI",
+    categories: ["Generative AI", "Full-Stack & AI", "Computer Vision"],
     featured: false,
     inProgress: false,
     shortDesc: "End-to-end generative AI web application utilizing Stable Diffusion v1.5 and FastAPI to transform narrative prompts into structured, exportable comic strips.",
@@ -102,7 +102,7 @@ export const PROJECTS = [
     id: "ai-coding-mentor",
     title: "AI Coding Mentor",
     subtitle: "Full-Stack Generative AI Application",
-    category: "Generative AI",
+    categories: ["Generative AI", "Full-Stack & AI", "Developer Tools"],
     featured: false,
     inProgress: false,
     shortDesc: "Intelligent programming education and code-review assistant powered by FastAPI, LangChain, Pydantic, and the Google Gemini API.",
@@ -122,7 +122,7 @@ export const PROJECTS = [
     id: "diffusion-from-scratch",
     title: "Diffusion Model Implementation",
     subtitle: "Generative AI | Deep Learning",
-    category: "Generative AI",
+    categories: ["Generative AI", "AI & Deep Learning", "Computer Vision"],
     featured: false,
     inProgress: false,
     shortDesc: "From-scratch PyTorch and NumPy implementation exploring forward noise schedules, reverse denoising dynamics, and probabilistic image generation.",
@@ -141,7 +141,7 @@ export const PROJECTS = [
     id: "house-price-prediction",
     title: "House Price Prediction",
     subtitle: "Machine Learning | Regression",
-    category: "AI & Deep Learning",
+    categories: ["Data Science & Analytics", "AI & Deep Learning"],
     featured: false,
     inProgress: false,
     shortDesc: "End-to-end tabular machine learning regression workflow on Kaggle housing data featuring exploratory analysis, feature engineering, and model evaluation.",
@@ -160,7 +160,7 @@ export const PROJECTS = [
     id: "delta-loading-etl",
     title: "Data Engineering & Delta Loading Pipeline",
     subtitle: "ETL | Data Processing | Database Systems",
-    category: "Backend & Data",
+    categories: ["Backend & Data", "Data Science & Analytics"],
     featured: false,
     inProgress: false,
     shortDesc: "Incremental ETL and delta-loading data pipeline developed for an AUMOVIO technical assignment using Python, SQLite, CSV datasets, and SQL.",
@@ -179,7 +179,7 @@ export const PROJECTS = [
     id: "pygame-projects",
     title: "Pygame Development Projects (The Mapmaker & SafariPark)",
     subtitle: "Software Development | Game Development",
-    category: "Software Dev",
+    categories: ["Software Dev"],
     featured: false,
     inProgress: false,
     shortDesc: "Interactive 2D simulation and strategy games built in Python and Pygame, applying object-oriented architecture, state machines, and custom rendering loops.",
@@ -198,7 +198,7 @@ export const PROJECTS = [
     id: "atlantic-budapest",
     title: "Atlantic Budapest",
     subtitle: "Business Administration & Courier Onboarding Platform | React, Vite & Tailwind CSS",
-    category: "Frontend & Web",
+    categories: ["Frontend & Web"],
     featured: false,
     inProgress: false,
     shortDesc: "Responsive multi-page corporate web application for a Budapest business administration and courier onboarding consultancy covering Hungarian GTR registration, Wolt/foodora onboarding, HUF pricing packages, and validated enquiries.",
@@ -218,7 +218,7 @@ export const PROJECTS = [
     id: "schengen-routes",
     title: "Schengen Routes",
     subtitle: "European Mobility & Visa Advisory Web Platform | Next.js, TypeScript & PostgreSQL",
-    category: "Full-Stack & Web",
+    categories: ["Full-Stack & Web", "Backend & Data"],
     featured: false,
     inProgress: false,
     shortDesc: "Full-stack European visa and mobility advisory platform featuring structured Schengen entry and residency guidance alongside an end-to-end validated client enquiry pipeline.",
@@ -238,7 +238,7 @@ export const PROJECTS = [
     id: "privacy-avatar",
     title: "Privacy Avatar",
     subtitle: "Local-First AI Privacy Layer | Rust, Tauri & AMD Lemonade · Local Hack for Local AI (Copernicus Berlin × AMD)",
-    categories: ["AI Privacy & Security", "Local & Edge AI", "Full-Stack & AI"], 
+    categories: ["AI Privacy & Security", "Local & Edge AI", "Generative AI", "Full-Stack & AI"],
     featured: false,
     hackathon: true,
     inProgress: false,
@@ -246,7 +246,7 @@ export const PROJECTS = [
     fullDesc: "Built in a 6-hour team hackathon (Local Hack for Local AI, Copernicus Berlin × AMD) on AMD's Lemonade local model runtime. Privacy Avatar detects personal data in documents such as German official letters (names, addresses, IBANs, phone numbers, case numbers) while keeping the facts that matter (amounts, deadlines, legal references). It replaces each value with a consistent placeholder and lets the user review every item. A local LLM answers on-device by default; only if the user chooses, the minimum relevant sentences go to a cloud model after a leak check, and the real values are restored in the reply locally. The idea: the AI meets your stand-in, not you.",
     tech: ["Rust", "Tauri", "AMD Lemonade", "Local LLMs", "Regex + checksum validation", "OpenAI-compatible API"],
     githubUrl: "https://github.com/SalahHassani/privacy-avatar",
-    liveUrl: "",
+    liveUrl: null,
     architecture: [
       "Designed a local-first privacy pipeline: detect → pseudonymise → review → local answer or minimal send → leak check → restore",
       "Built a dependency-free Rust core crate for PII detection (regex with IBAN and checksum validation), consistent placeholder mapping, sentence splitting, leak checking and restoration, covered by 30 unit tests",
@@ -259,16 +259,17 @@ export const PROJECTS = [
   {
     id: "skyvision",
     title: "SkyVision",
-    subtitle: "Cloud-Type Classification from All-Sky Camera Images | PyTorch, timm & scikit-learn",
+    subtitle: "Winning Project · TU Berlin ML Hackathon | Cloud-Type Classification with PyTorch, timm & scikit-learn",
     categories: ["Computer Vision", "AI & Deep Learning", "Data Science & Analytics"],
     featured: true,
     hackathon: true,
+    hackathonWin: true,
     inProgress: false,
     shortDesc: "Winning project of the TU Berlin Machine Learning Hackathon: a computer vision system that classifies 7 cloud types from 180° fisheye sky images, built in one day. It reached the top-5 final with 3rd place on the hidden test set and won after the final pitch.",
-    fullDesc: "Team project from the TU Berlin Machine Learning Hackathon (Dec 2026). Classifies all-sky camera images into 7 cloud classes, scored by Macro-F1 on a heavily imbalanced dataset (1,733 images) whose test images came from unseen days. I built the frozen-backbone pipeline (CLIP, DINOv2, SigLIP + logistic regression), the grouped cross-validation, the data exploration and the explainability tools. The team's final model averaged fine-tuned ConvNeXt and DINOv2 models with a frozen DINOv2 classifier, scoring 92.09% Macro-F1 on the hidden test set (3rd of 14 teams).",
+    fullDesc: "Team project that won the TU Berlin Machine Learning Hackathon (Dec 2026). Classifies all-sky camera images into 7 cloud classes, scored by Macro-F1 on a heavily imbalanced dataset (1,733 images) whose test images came from unseen days. I built the frozen-backbone pipeline (CLIP, DINOv2, SigLIP + logistic regression), the grouped cross-validation, the data exploration and the explainability tools. The team's final model averaged fine-tuned ConvNeXt and DINOv2 models with a frozen DINOv2 classifier, scoring 95.60% Macro-F1 on the validation set and 93.8% on the hidden test set (3rd place on the leaderboard), and our pitch won 1st place overall.",
     tech: ["Python", "PyTorch", "timm", "scikit-learn", "NumPy", "pandas", "Matplotlib", "Google Colab", "Git"],
     githubUrl: "https://github.com/SalahHassani/SkyVision",
-    liveUrl: "",
+    liveUrl: null,
     architecture: [
       "Built a feature-extraction pipeline on frozen pretrained vision models (CLIP ViT-B, DINOv2 ViT-B/L, SigLIP SO400M) at up to 448 px from full-resolution fisheye images, with logistic-regression classifiers",
       "Exploited rotation invariance of the sky: trained and predicted on 8 rotated or mirrored views per image (test-time augmentation), improving Macro-F1 by about 2.6 points",
@@ -276,37 +277,26 @@ export const PROJECTS = [
       "Benchmarked physics features, a ResNet-18 trained from scratch (0.62), fine-tuned CNNs and frozen transformers (0.92+), and tested self-training on unlabelled images from the unseen days",
       "Added explainability with occlusion maps, out-of-fold confusion analysis and a gallery of the model's most confident mistakes, and logged every experiment and model to Google Drive"
     ],
-        metrics: "🏆 1ST PLACE OUT OF 25 TEAMS (100+ PARTICIPANTS) • 92.09% MACRO-F1 (Hidden Test Set)",
-  },
+    metrics: "🏆 1ST PLACE OUT OF 25 TEAMS (100+ PARTICIPANTS) • 93.8% MACRO-F1 (TEST)",
+  }
 ];
 
 export const PROJECT_FILTERS = [
   "All",
   "Featured",
+  "Hackathons",
   "Hackathon Wins",
-  "Software Dev",
   "Generative AI",
+  "AI & Deep Learning",
   "Computer Vision",
   "Local & Edge AI",
-  "Backend & Data",
+  "AI Privacy & Security",
   "Data Science & Analytics",
-  "Frontend & Web",
   "Full-Stack & AI",
   "Full-Stack & Web",
-  "AI & Deep Learning",
-  "AI Privacy & Security",
-  "Developer Tools",
+  "Frontend & Web",
+  "Backend & Data",
+  "Software Dev",
+  "Developer Tools"
 ];
-
-// Returns a project's categories as an array (supports old `category` strings too)
-export const getCategories = (p) =>
-  Array.isArray(p.categories) ? p.categories : p.category ? [p.category] : [];
-
-export const matchesFilter = (p, filter) => {
-  if (filter === "All") return true;
-  if (filter === "Featured") return !!p.featured;
-  if (filter === "Hackathon Wins") return !!p.hackathon;
-  return getCategories(p).includes(filter);
-};
-
 
