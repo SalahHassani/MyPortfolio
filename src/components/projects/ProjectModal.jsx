@@ -41,7 +41,7 @@ export default function ProjectModal({ project, onClose }) {
                 {project.category}
               </span> */}
               {getCategories(project).map((cat) => (
-                <span key={cat} className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
+                                <span key={cat} className="inline-block text-xs font-mono font-medium px-2.5 py-1 rounded bg-[#182B49] text-white">
                   {cat}
                 </span>
               ))}

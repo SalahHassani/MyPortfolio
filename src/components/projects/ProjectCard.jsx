@@ -171,9 +171,14 @@ export default function ProjectCard({
         <div className="p-6 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-md bg-[#182B49] text-white">
+              {/* <span className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-md bg-[#182B49] text-white">
                 {project.category}
-              </span>
+              </span> */}
+              {getCategories(project).map((cat) => (
+                <span key={cat} className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-md bg-[#182B49] text-white">
+                  {cat}
+                </span>
+              ))}
               {project.inProgress && (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-[#F07845]/10 text-[#C2410C] border border-[#F07845]/30">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F07845]" />
