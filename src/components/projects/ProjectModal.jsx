@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { X, Star, Sparkle, Globe, Github } from 'lucide-react';
+import { X, Star, Sparkle, Globe, Github, Trophy } from 'lucide-react';
 import { getCategories } from '../../utils/projectCategories';
 
 export default function ProjectModal({ project, onClose }) {
@@ -55,6 +55,12 @@ export default function ProjectModal({ project, onClose }) {
                 <span className="inline-flex items-center gap-1 text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-[#3867F5]/10 text-[#3867F5] border border-[#3867F5]/25">
                   <Star className="w-3 h-3" />
                   Featured
+                </span>
+              )}
+              {project.hackathon && (
+                <span className="inline-flex items-center gap-1 text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-300">
+                  <Trophy className="w-3 h-3" />
+                  {project.hackathonWin ? "Hackathon Winner" : "Hackathon"}
                 </span>
               )}
             </div>

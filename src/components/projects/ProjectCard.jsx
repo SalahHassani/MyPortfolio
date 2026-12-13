@@ -5,7 +5,8 @@ import {
   Github,
   Globe,
   ArrowUpRight,
-  Layers
+  Layers,
+  Trophy
 } from 'lucide-react';
 
 import { getCategories } from '../../utils/projectCategories';
@@ -59,6 +60,12 @@ export default function ProjectCard({
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#3867F5]/25 text-[#93C5FD] border border-[#3867F5]/40">
                   <Star className="w-3 h-3 fill-[#F07845] text-[#F07845]" />
                   Featured
+                </span>
+              )}
+              {project.hackathon && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">
+                  <Trophy className="w-3 h-3" />
+                  {project.hackathonWin ? "Hackathon Winner" : "Hackathon"}
                 </span>
               )}
             </div>
@@ -189,6 +196,12 @@ export default function ProjectCard({
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#3867F5]/10 text-[#3867F5] border border-[#3867F5]/25">
                   <Star className="w-3 h-3" />
                   Featured
+                </span>
+              )}
+              {project.hackathon && (
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 border border-amber-300">
+                  <Trophy className="w-3 h-3" />
+                  {project.hackathonWin ? "Hackathon Winner" : "Hackathon"}
                 </span>
               )}
             </div>

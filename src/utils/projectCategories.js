@@ -10,7 +10,8 @@ export function getCategories(project) {
 export const SPECIAL_FILTERS = {
   All: () => true,
   Featured: (p) => !!p.featured,
-  "Hackathon Wins": (p) => !!p.hackathon
+  Hackathons: (p) => !!p.hackathon,
+  "Hackathon Wins": (p) => !!p.hackathonWin
 };
 
 export function matchesProjectFilter(project, filter) {
