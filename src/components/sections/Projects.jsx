@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { FolderGit2, Search, X, Star, RotateCcw } from 'lucide-react';
 import ProjectCard from '../projects/ProjectCard';
 import { filterProjects } from '../../utils/projectFilters';
+import { matchesProjectFilter } from '../../utils/projectCategories';
 
 export default function Projects({
   projects,
@@ -15,6 +16,13 @@ export default function Projects({
   const featuredProjects = useMemo(() => {
     return projects.filter((p) => p.featured);
   }, [projects]);
+
+  // Only show filter buttons that match at least one project ("All" always shows)
+  const visibleFilters = useMemo(() => {
+    return filterCategories.filter(
+      (cat) => cat === "All" || projects.some((p) => matchesProjectFilter(p, cat))
+    );
+  }, [filterCategories, projects]);
 
   const filteredProjects = useMemo(() => {
     return filterProjects(projects, activeProjectFilter, projectSearchQuery);
@@ -99,7 +107,8 @@ export default function Projects({
               aria-label="Filter projects by category"
               className="flex flex-wrap gap-2"
             >
-              {filterCategories.map((cat) => {
+              {/* {filterCategories.map((cat) => { */}
+              {visibleFilters.map((cat) => {
                 const isSelected = activeProjectFilter === cat;
                 return (
                   <button

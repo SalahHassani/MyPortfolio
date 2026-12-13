@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Star, Sparkle, Globe, Github } from 'lucide-react';
+import { getCategories } from '../../utils/projectCategories';
 
 export default function ProjectModal({ project, onClose }) {
   const closeButtonRef = useRef(null);
@@ -36,9 +37,14 @@ export default function ProjectModal({ project, onClose }) {
         <div className="space-y-5">
           <div className="space-y-2 pr-10">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-block text-xs font-mono font-medium px-2.5 py-1 rounded bg-[#182B49] text-white">
+              {/* <span className="inline-block text-xs font-mono font-medium px-2.5 py-1 rounded bg-[#182B49] text-white">
                 {project.category}
-              </span>
+              </span> */}
+              {getCategories(project).map((cat) => (
+                <span key={cat} className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
+                  {cat}
+                </span>
+              ))}
               {project.inProgress && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#F07845]/10 text-[#C2410C] border border-[#F07845]/30">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#F07845]" />

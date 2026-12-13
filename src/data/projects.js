@@ -296,4 +296,15 @@ export const PROJECT_FILTERS = [
   "Developer Tools",
 ];
 
+// Returns a project's categories as an array (supports old `category` strings too)
+export const getCategories = (p) =>
+  Array.isArray(p.categories) ? p.categories : p.category ? [p.category] : [];
+
+export const matchesFilter = (p, filter) => {
+  if (filter === "All") return true;
+  if (filter === "Featured") return !!p.featured;
+  if (filter === "Hackathon Wins") return !!p.hackathon;
+  return getCategories(p).includes(filter);
+};
+
 

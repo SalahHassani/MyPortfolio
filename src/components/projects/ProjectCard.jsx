@@ -8,6 +8,8 @@ import {
   Layers
 } from 'lucide-react';
 
+import { getCategories } from '../../utils/projectCategories';
+
 export default function ProjectCard({
   project,
   index = 0,
@@ -40,9 +42,14 @@ export default function ProjectCard({
 
           <div className="p-6 pb-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
+              {/* <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
                 {project.category}
-              </span>
+              </span> */}
+              {getCategories(project).map((cat) => (
+                <span key={cat} className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
+                  {cat}
+                </span>
+              ))}
               {project.inProgress ? (
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#F07845] text-white">
                   <span className="w-1.5 h-1.5 rounded-full bg-white" />

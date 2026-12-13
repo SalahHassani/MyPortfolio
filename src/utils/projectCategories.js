@@ -1,0 +1,19 @@
+// A project can have one or more categories.
+// New style: categories: ["Computer Vision", "AI & Deep Learning"]
+// Old style (still supported): category: "Generative AI"
+export function getCategories(project) {
+  if (Array.isArray(project.categories)) return project.categories;
+  return project.category ? [project.category] : [];
+}
+
+// Filters that are not categories but flags on the project
+export const SPECIAL_FILTERS = {
+  All: () => true,
+  Featured: (p) => !!p.featured,
+  "Hackathon Wins": (p) => !!p.hackathon
+};
+
+export function matchesProjectFilter(project, filter) {
+  const special = SPECIAL_FILTERS[filter];
+  return special ? special(project) : getCategories(project).includes(filter);
+}

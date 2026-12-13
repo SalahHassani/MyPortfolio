@@ -1,3 +1,5 @@
+import { getCategories, SPECIAL_FILTERS } from "./projectCategories";
+
 export function getSkillCategoryCounts(techStack, categories = []) {
   const countsMap = new Map();
 
@@ -19,13 +21,21 @@ export function getSkillCategoryCounts(techStack, categories = []) {
 export function getProjectCategoryCounts(projects, filterCategories = []) {
   const countsMap = new Map();
 
+  // for (const project of projects) {
+  //   countsMap.set(project.category, (countsMap.get(project.category) || 0) + 1);
+  // }
   for (const project of projects) {
-    countsMap.set(project.category, (countsMap.get(project.category) || 0) + 1);
+    for (const category of getCategories(project)) {
+      countsMap.set(category, (countsMap.get(category) || 0) + 1);
+    }
   }
 
-  const orderedCategories = filterCategories.filter(
-    (c) => c !== "All" && c !== "Featured"
-  );
+  // const orderedCategories = filterCategories.filter(
+  //   (c) => c !== "All" && c !== "Featured"
+  // );
+
+  const orderedCategories = filterCategories.filter((c) => !SPECIAL_FILTERS[c]);
+  
   const extraCategories = Array.from(countsMap.keys()).filter(
     (c) => !orderedCategories.includes(c)
   );
