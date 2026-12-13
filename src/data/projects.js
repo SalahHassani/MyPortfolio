@@ -240,6 +240,7 @@ export const PROJECTS = [
     subtitle: "Local-First AI Privacy Layer | Rust, Tauri & AMD Lemonade · Local Hack for Local AI (Copernicus Berlin × AMD)",
     categories: ["AI Privacy & Security", "Local & Edge AI", "Full-Stack & AI"], 
     featured: false,
+    hackathon: true,
     inProgress: false,
     shortDesc: "Desktop app that lets you use AI on sensitive documents without exposing your data: personal details are swapped for placeholders on your own machine, a local model answers or picks the minimum to share, and real values are restored only on your laptop.",
     fullDesc: "Built in a 6-hour team hackathon (Local Hack for Local AI, Copernicus Berlin × AMD) on AMD's Lemonade local model runtime. Privacy Avatar detects personal data in documents such as German official letters (names, addresses, IBANs, phone numbers, case numbers) while keeping the facts that matter (amounts, deadlines, legal references). It replaces each value with a consistent placeholder and lets the user review every item. A local LLM answers on-device by default; only if the user chooses, the minimum relevant sentences go to a cloud model after a leak check, and the real values are restored in the reply locally. The idea: the AI meets your stand-in, not you.",
