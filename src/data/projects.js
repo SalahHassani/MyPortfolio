@@ -234,18 +234,66 @@ export const PROJECTS = [
     ],
     metrics: "LIVE DEPLOYMENT • Automated SNR Enquiry Tracking"
   },
+  {
+    id: "privacy-avatar",
+    title: "Privacy Avatar",
+    subtitle: "Local-First AI Privacy Layer | Rust, Tauri & AMD Lemonade · Local Hack for Local AI (Copernicus Berlin × AMD)",
+    category: "AI Privacy & Security" | "Computer Vision", 
+    featured: false,
+    inProgress: false,
+    shortDesc: "Desktop app that lets you use AI on sensitive documents without exposing your data: personal details are swapped for placeholders on your own machine, a local model answers or picks the minimum to share, and real values are restored only on your laptop.",
+    fullDesc: "Built in a 6-hour team hackathon (Local Hack for Local AI, Copernicus Berlin × AMD) on AMD's Lemonade local model runtime. Privacy Avatar detects personal data in documents such as German official letters (names, addresses, IBANs, phone numbers, case numbers) while keeping the facts that matter (amounts, deadlines, legal references). It replaces each value with a consistent placeholder and lets the user review every item. A local LLM answers on-device by default; only if the user chooses, the minimum relevant sentences go to a cloud model after a leak check, and the real values are restored in the reply locally. The idea: the AI meets your stand-in, not you.",
+    tech: ["Rust", "Tauri", "AMD Lemonade", "Local LLMs", "Regex + checksum validation", "OpenAI-compatible API"],
+    githubUrl: "https://github.com/SalahHassani/privacy-avatar",
+    liveUrl: "",
+    architecture: [
+      "Designed a local-first privacy pipeline: detect → pseudonymise → review → local answer or minimal send → leak check → restore",
+      "Built a dependency-free Rust core crate for PII detection (regex with IBAN and checksum validation), consistent placeholder mapping, sentence splitting, leak checking and restoration, covered by 30 unit tests",
+      "Used a local LLM via AMD Lemonade's OpenAI-compatible API both to answer fully on-device and to choose the minimum set of sentences worth sending to a cloud model",
+      "Added a mandatory human review gate and a pre-send leak check that blocks any outgoing text still containing an original value",
+      "Built an evaluation set of fake labelled German letters to measure leaks and recall per data type"
+    ],
+    metrics: "6-HOUR HACKATHON BUILD • 100% LOCAL BY DEFAULT"
+  },
+  {
+    id: "skyvision",
+    title: "SkyVision",
+    subtitle: "Cloud-Type Classification from All-Sky Camera Images | PyTorch, timm & scikit-learn",
+    category: "AI & Deep Learning",
+    featured: true,
+    inProgress: false,
+    shortDesc: "Computer vision system that classifies 7 cloud types from 180° fisheye sky images, built in one day at the TU Berlin Machine Learning Hackathon and ranked 3rd of 14 teams on the hidden test set.",
+    fullDesc: "Team project from the TU Berlin Machine Learning Hackathon (Dec 2026). Classifies all-sky camera images into 7 cloud classes, scored by Macro-F1 on a heavily imbalanced dataset (1,733 images) whose test images came from unseen days. I built the frozen-backbone pipeline (CLIP, DINOv2, SigLIP + logistic regression), the grouped cross-validation, the data exploration and the explainability tools. The team's final model averaged fine-tuned ConvNeXt and DINOv2 models with a frozen DINOv2 classifier, scoring 92.09% Macro-F1 on the hidden test set (3rd of 14 teams).",
+    tech: ["Python", "PyTorch", "timm", "scikit-learn", "NumPy", "pandas", "Matplotlib", "Google Colab", "Git"],
+    githubUrl: "https://github.com/SalahHassani/SkyVision",
+    liveUrl: "",
+    architecture: [
+      "Built a feature-extraction pipeline on frozen pretrained vision models (CLIP ViT-B, DINOv2 ViT-B/L, SigLIP SO400M) at up to 448 px from full-resolution fisheye images, with logistic-regression classifiers",
+      "Exploited rotation invariance of the sky: trained and predicted on 8 rotated or mirrored views per image (test-time augmentation), improving Macro-F1 by about 2.6 points",
+      "Designed leakage-safe evaluation with near-duplicate grouping and stratified grouped 5-fold cross-validation over all 1,381 labelled images, instead of tuning to a noisy 175-image validation leaderboard",
+      "Benchmarked physics features, a ResNet-18 trained from scratch (0.62), fine-tuned CNNs and frozen transformers (0.92+), and tested self-training on unlabelled images from the unseen days",
+      "Added explainability with occlusion maps, out-of-fold confusion analysis and a gallery of the model's most confident mistakes, and logged every experiment and model to Google Drive"
+    ],
+        metrics: "🏆 1ST PLACE OUT OF 25 TEAMS (100+ PARTICIPANTS) • 92.09% MACRO-F1 (Hidden Test Set)",
+  },
 ];
 
 export const PROJECT_FILTERS = [
   "All",
   "Featured",
+  "Hackathon Wins",
   "Software Dev",
   "Generative AI",
+  "Computer Vision",
+  "Local & Edge AI",
   "Backend & Data",
+  "Data Science & Analytics",
   "Frontend & Web",
   "Full-Stack & AI",
   "Full-Stack & Web",
   "AI & Deep Learning",
+  "AI Privacy & Security",
+  "Developer Tools",
 ];
 
 
