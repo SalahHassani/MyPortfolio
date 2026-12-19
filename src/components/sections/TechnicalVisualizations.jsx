@@ -1,9 +1,8 @@
 import React, { useMemo } from 'react';
-import { BarChart3, Layers, GitCommitHorizontal } from 'lucide-react';
+import { BarChart3, Layers, Trophy, GraduationCap, Award, Globe } from 'lucide-react';
 import {
   getSkillCategoryCounts,
-  getProjectCategoryCounts,
-  getProgressionSummary
+  getProjectCategoryCounts
 } from '../../utils/profileStats';
 
 export default function TechnicalVisualizations({
@@ -11,7 +10,7 @@ export default function TechnicalVisualizations({
   techCategories,
   projects,
   projectFilterCategories,
-  timelineItems,
+  onSelectProject,
   onSelectSkillCategory,
   onSelectProjectCategory
 }) {
@@ -25,10 +24,33 @@ export default function TechnicalVisualizations({
     [projects, projectFilterCategories]
   );
 
-  const progression = useMemo(
-    () => getProgressionSummary(timelineItems),
-    [timelineItems]
-  );
+  const winner = projects.find(project => project.id === "skyvision");
+  const achievements = [
+    {
+      icon: Trophy,
+      label: "1st place · December 2026",
+      title: "TU Berlin Machine Learning Hackathon",
+      detail: "Our team placed first overall out of 25 teams. SkyVision classified seven cloud types with 93.8% macro F1 on the hidden test set.",
+      project: winner
+    },
+    {
+      icon: GraduationCap,
+      label: "Full scholarship",
+      title: "Stipendium Hungaricum (SHS)",
+      detail: "Funded my B.Sc. in Computer Science at Eötvös Loránd University, where I graduated with a GPA of 4.22 out of 5."
+    },
+    {
+      icon: Award,
+      label: "Scholarship",
+      title: "NTHP Scholarship"
+    },
+    {
+      icon: Globe,
+      label: "International exchange",
+      title: "Erasmus+ Youth Exchange",
+      detail: "I represented Hungary in “Debatable Me”, a youth exchange in Romania."
+    }
+  ];
 
   const maxSkillCount = Math.max(1, ...skillStats.map((s) => s.count));
   const maxProjectCount = Math.max(1, ...projectStats.map((p) => p.count));
@@ -44,7 +66,7 @@ export default function TechnicalVisualizations({
   return (
     <section
       id="profile-visualizations"
-      aria-label="Technical Profile Visualizations"
+      aria-label="Skills, projects and achievements"
       className="py-16 bg-[#FFFFFF] border-t border-[#E2E8F0]"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -52,14 +74,11 @@ export default function TechnicalVisualizations({
           <div>
             <div className="inline-flex items-center gap-2 text-[#3867F5] font-mono text-xs font-semibold uppercase tracking-widest mb-2">
               <BarChart3 className="w-4 h-4" />
-              <span>Data-Driven Profile Overview</span>
+              <span>Portfolio overview</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#182B49] tracking-tight">
-              Technical Profile Visualizations
+              Skills, projects and achievements
             </h2>
-            <p className="text-[#475569] text-sm sm:text-base mt-1.5 max-w-2xl">
-              Counts and progression derived directly from existing portfolio records ({techStack.length} stack entries, {projects.length} projects, and {timelineItems.length} academic/industry milestones).
-            </p>
           </div>
         </div>
 
@@ -163,53 +182,32 @@ export default function TechnicalVisualizations({
             </div>
           </div>
 
-          {/* 3. Academic & Professional Progression */}
-          <div className="surface-card rounded-2xl p-6 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#182B49]">
-                  <GitCommitHorizontal className="w-4 h-4 text-[#3867F5]" />
-                  <span>Progression Track</span>
-                </div>
-                <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-[#F07845]/10 text-[#C2410C] border border-[#F07845]/30">
-                  {progression.currentCount} Active • {progression.completedCount} Completed
-                </span>
-              </div>
-
-              <ol className="relative border-l-2 border-[#CBD5E1] ml-2 space-y-4">
-                {progression.items.map((item) => (
-                  <li key={item.id} className="pl-4 relative">
-                    <span
-                      aria-hidden="true"
-                      className={`w-2.5 h-2.5 rounded-full -left-[6px] top-1.5 absolute border-2 border-white ${
-                        item.isCurrent ? "bg-[#F07845]" : "bg-[#3867F5]"
-                      }`}
-                    />
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                      <span className="text-[#475569]">{item.period}</span>
-                      <span
-                        className={`px-2 py-0.5 rounded font-medium ${
-                          item.isCurrent
-                            ? "bg-[#F07845] text-white"
-                            : "bg-[#F1F5F9] text-[#182B49]"
-                        }`}
-                      >
-                        {item.statusLabel}
-                      </span>
-                    </div>
-                    <p className="text-sm font-bold text-[#182B49] mt-0.5 leading-snug">
-                      {item.role}
-                    </p>
-                    <p className="text-xs text-[#475569]">{item.organization}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <p className="text-[11px] font-mono text-[#64748B] mt-5 pt-3 border-t border-[#E2E8F0]">
-              Chronological records from existing timeline entries.
-            </p>
-          </div>
+          <section id="achievements" aria-labelledby="achievement-title"
+            className="surface-card rounded-2xl p-6 scroll-mt-24 text-[#182B49]">
+            <h3 id="achievement-title" className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider">
+              <Trophy aria-hidden="true" className="size-4 text-orange-600" />
+              Achievements
+              <span className="ml-auto rounded-full bg-blue-50 text-blue-700 px-3 py-1">{achievements.length}</span>
+            </h3>
+            <ul className="mt-2 divide-y divide-slate-200">
+              {achievements.map(({ icon: Icon, label, title, detail, project }) => (
+                <li key={title} className="flex gap-3 py-5 last:pb-0">
+                  <span className="rounded-lg p-2 self-start bg-blue-50 text-blue-700 shrink-0">
+                    <Icon aria-hidden="true" className="size-4" />
+                  </span>
+                  <div>
+                    <p className="font-mono text-[11px] text-blue-700">{label}</p>
+                    <h4 className="font-bold text-sm mt-1 leading-snug">{title}</h4>
+                    {detail && <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{detail}</p>}
+                    {project && onSelectProject && (
+                      <button type="button" className="mt-2 text-xs font-semibold text-blue-700 hover:underline"
+                        onClick={() => onSelectProject(project)}>View SkyVision →</button>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
       </div>
     </section>
