@@ -171,7 +171,7 @@ export default function ProjectCard({
             <span className="truncate">{project.metrics}</span>
           </span>
           <span className="shrink-0 text-[#94A3B8]">
-            {project.liveUrl ? "LIVE SITE" : "SPEC • NO PREVIEW IMG"}
+            {project.liveUrl ? "LIVE SITE" : "PROJECT OVERVIEW"}
           </span>
         </div>
 
