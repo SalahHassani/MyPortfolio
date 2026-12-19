@@ -24,12 +24,13 @@ export default function Projects({
     );
   }, [filterCategories, projects]);
 
-  const filteredProjects = useMemo(() => {
-    return filterProjects(projects, activeProjectFilter, projectSearchQuery);
-  }, [projects, activeProjectFilter, projectSearchQuery]);
-
   const hasActiveProjectQuery =
     activeProjectFilter !== "All" || projectSearchQuery.trim().length > 0;
+
+  const filteredProjects = useMemo(() => {
+    if (!hasActiveProjectQuery) return projects.filter(project => !project.featured);
+    return filterProjects(projects, activeProjectFilter, projectSearchQuery);
+  }, [projects, activeProjectFilter, projectSearchQuery, hasActiveProjectQuery]);
 
   const resetProjectFilters = () => {
     setActiveProjectFilter("All");
@@ -49,7 +50,7 @@ export default function Projects({
               Featured &amp; Technical Projects
             </h2>
             <p className="text-[#475569] text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
-              Showcasing my featured full-stack AI platforms alongside my B.Sc. cardiac segmentation thesis, generative diffusion work, machine learning pipelines, ETL systems, and simulation projects.
+              Explore my work in AI, data science and software engineering. Search or filter across all {projects.length} projects.
             </p>
           </div>
 
@@ -76,29 +77,31 @@ export default function Projects({
           </div>
         </div>
 
-        <div className="mb-12">
-          <div className="flex items-center justify-between gap-3 mb-4">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#182B49]">
-              <Star className="w-3.5 h-3.5 fill-[#F07845] text-[#F07845]" />
-              <span>Featured Projects ({featuredProjects.length})</span>
+        {!hasActiveProjectQuery && featuredProjects.length > 0 && (
+          <div className="mb-12">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#182B49]">
+                <Star className="w-3.5 h-3.5 fill-[#F07845] text-[#F07845]" />
+                <span>Featured Projects ({featuredProjects.length})</span>
+              </div>
+              <span className="text-xs font-mono text-[#64748B] hidden sm:inline">
+                Click any featured project to inspect implementation details
+              </span>
             </div>
-            <span className="text-xs font-mono text-[#64748B] hidden sm:inline">
-              Click any featured project to inspect implementation details
-            </span>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {featuredProjects.map((project, idx) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={idx}
-                variant="featured"
-                onSelectProject={onSelectProject}
-              />
-            ))}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {featuredProjects.map((project, idx) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={idx}
+                  variant="featured"
+                  onSelectProject={onSelectProject}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="pt-4 border-t border-[#E2E8F0]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
@@ -107,7 +110,6 @@ export default function Projects({
               aria-label="Filter projects by category"
               className="flex flex-wrap gap-2"
             >
-              {/* {filterCategories.map((cat) => { */}
               {visibleFilters.map((cat) => {
                 const isSelected = activeProjectFilter === cat;
                 return (
@@ -130,11 +132,11 @@ export default function Projects({
 
             <div className="flex items-center gap-3">
               <span className="text-xs font-mono text-[#475569]">
-                Matching:{" "}
+                {hasActiveProjectQuery ? "Matching" : "Other projects"}{" "}
                 <strong className="text-[#182B49] font-semibold">
                   {filteredProjects.length}
                 </strong>{" "}
-                of {projects.length} projects
+                of {projects.length} total
               </span>
               {hasActiveProjectQuery && (
                 <button
