@@ -32,6 +32,12 @@ export default function TechnicalVisualizations({
 
   const maxSkillCount = Math.max(1, ...skillStats.map((s) => s.count));
   const maxProjectCount = Math.max(1, ...projectStats.map((p) => p.count));
+  const [selected, setSelected] = React.useState(null);
+  const points = projectStats.map(({ category, count }, index) => ({
+    category, count,
+    x: 14 + index * 272 / Math.max(1, projectStats.length - 1),
+    y: 121 - 100 * count / maxProjectCount
+  }));
   const featuredCount = projects.filter((p) => p.featured).length;
   const inProgressCount = projects.filter((p) => p.inProgress).length;
 
@@ -102,7 +108,7 @@ export default function TechnicalVisualizations({
             </div>
 
             <p className="text-[11px] font-mono text-[#64748B] mt-5 pt-3 border-t border-[#E2E8F0]">
-              Click a category to filter the skill grid above.
+              Select a category to jump to its skills.
             </p>
           </div>
 
@@ -119,34 +125,36 @@ export default function TechnicalVisualizations({
                 </span>
               </div>
 
-              <div className="space-y-3.5">
-                {projectStats.map((stat) => {
-                  const widthPct = Math.round((stat.count / maxProjectCount) * 100);
-                  return (
-                    <button
-                      key={stat.category}
-                      type="button"
-                      onClick={() => onSelectProjectCategory?.(stat.category)}
-                      className="w-full text-left group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3867F5] rounded-lg"
-                    >
-                      <div className="flex items-center justify-between text-xs font-mono mb-1">
-                        <span className="font-medium text-[#182B49] group-hover:text-[#3867F5] transition-colors">
-                          {stat.category}
-                        </span>
-                        <span className="font-semibold text-[#182B49]">
-                          {stat.count} {stat.count === 1 ? "project" : "projects"}
-                        </span>
-                      </div>
-                      <div className="w-full h-2.5 rounded-full bg-[#F1F5F9] border border-[#E2E8F0] overflow-hidden">
-                        <div
-                          className="h-full rounded-full bg-[#182B49] group-hover:bg-[#3867F5] transition-all duration-300"
-                          style={{ width: `${widthPct}%` }}
-                        />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              <svg viewBox="0 0 300 150" className="w-full" aria-hidden="true">
+                {[21, 46, 71, 96, 121].map(y => (
+                  <line key={y} x1="10" x2="290" y1={y} y2={y} stroke="#e2e8f0" />
+                ))}
+                <polyline fill="none" stroke="#3867F5" strokeWidth="2.5" strokeLinejoin="round"
+                  points={points.map(p => p.x + "," + p.y).join(" ")} />
+                {points.map(({category, count, x, y}, i) => (
+                  <g key={category} className="cursor-pointer" textAnchor="middle" fontSize="11"
+                    onMouseEnter={() => setSelected(category)} onMouseLeave={() => setSelected(null)}
+                    onClick={() => onSelectProjectCategory?.(category)}>
+                    <rect x={x-11} width="22" height="148" fill="transparent" />
+                    <circle cx={x} cy={y} r={selected === category ? 6 : 4}
+                      fill={selected === category ? "#F07845" : "#182B49"} stroke="white" />
+                    <text x={x} y={y-9} fill="#182B49" fontWeight="bold">{count}</text>
+                    <text x={x} y="140" fill="#64748b">{i+1}</text>
+                  </g>
+                ))}
+              </svg>
+              <p className="text-xs text-slate-600 my-3">Projects can appear in several categories. Select one to view its projects.</p>
+              {points.map(({category, count}, i) => (
+                <button key={category} type="button"
+                  onClick={() => onSelectProjectCategory?.(category)}
+                  onMouseEnter={() => setSelected(category)} onMouseLeave={() => setSelected(null)}
+                  onFocus={() => setSelected(category)} onBlur={() => setSelected(null)}
+                  className={`w-full flex items-center gap-3 text-left rounded-md py-1.5 px-2 text-xs ${selected === category ? "bg-blue-50 text-blue-700" : "text-[#182B49]"}`}>
+                  <span className="font-mono text-slate-500 w-4" aria-hidden="true">{i+1}</span>
+                  {category}
+                  <strong className="ml-auto font-mono">{count}</strong>
+                </button>
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[#475569] mt-5 pt-3 border-t border-[#E2E8F0]">

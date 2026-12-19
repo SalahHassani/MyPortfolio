@@ -38,7 +38,7 @@ export default function Experience({ timelineItems }) {
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#182B49]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F07845]" />
-              <span>Current Studies</span>
+              <span>Active</span>
             </span>
             <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] text-[#182B49]">
               <span className="w-2.5 h-2.5 rounded-full bg-[#3867F5]" />

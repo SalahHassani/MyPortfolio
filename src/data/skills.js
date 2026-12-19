@@ -38,7 +38,6 @@ export const TECH_STACK = [
 ];
 
 export const TECH_CATEGORIES = [
-  "All",
   "AI & Deep Learning",
   "Data Science",
   "Backend & APIs",

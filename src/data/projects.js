@@ -1,5 +1,43 @@
 export const PROJECTS = [
   {
+    id: "memory-engine",
+    title: "Memory Engine",
+    subtitle: "Local-first AI journal",
+    categories: ["Local & Edge AI", "AI Privacy & Security", "Generative AI"],
+    featured: false,
+    inProgress: true,
+    shortDesc: "Record a voice note or write a journal entry, then find it later by meaning. You decide which facts the app remembers.",
+    fullDesc: "Memory Engine builds a personal archive from daily conversations and writing. It suggests facts for review and keeps a history of changes so you can correct what it remembers.",
+    tech: ["Python", "FastAPI", "SQLCipher", "faster-whisper", "Ollama", "Tauri", "TypeScript"],
+    githubUrl: null,
+    liveUrl: null,
+    architecture: [
+      "Transcribe voice notes locally and use sentence embeddings to retrieve related entries.",
+      "Encrypt journal data and media on the device.",
+      "Review suggested memories before adding them to the personal archive."
+    ],
+    metrics: "Local transcription • Encrypted storage"
+  },
+  {
+    id: "alphamind",
+    title: "AlphaMind",
+    subtitle: "QuantSingularity · Quantitative research and paper trading",
+    categories: ["Data Science & Analytics", "Full-Stack & AI", "Backend & Data"],
+    featured: false,
+    inProgress: true,
+    shortDesc: "Test trading strategies with delayed market data and track simulated trades in a personal account.",
+    fullDesc: "At QuantSingularity, I work on AlphaMind’s market data, account access and paper trading. Researchers can compare backtest results and see where a metric could not be calculated.",
+    tech: ["Python", "Machine Learning", "Backtesting"],
+    githubUrl: null,
+    liveUrl: null,
+    architecture: [
+      "Connected the platform to delayed market data.",
+      "Added sign-in and separate paper trading accounts for each user.",
+      "Display unavailable backtest figures as N/A."
+    ],
+    metrics: "Delayed market data • Simulated trades"
+  },
+  {
     id: "human-ai-decision-platform",
     title: "Human-AI Decision Experiment Platform",
     subtitle: "Full-Stack Experiment Platform | Real-Time WebSockets & PostgreSQL",
@@ -41,12 +79,12 @@ export const PROJECTS = [
   {
     id: "ai-coding-tutorial",
     title: "AI Coding Tutorial Platform",
-    subtitle: "Currently Building | Interactive AI Education & Developer Platform",
+    subtitle: "Interactive AI Education & Developer Platform",
     categories: ["Generative AI", "Full-Stack & AI"],
     featured: true,
-    inProgress: true,
-    shortDesc: "Currently building an interactive AI-powered coding tutorial and learning platform designed to make programming concepts accessible through guided explanations, structured lessons, and intelligent code assistance.",
-    fullDesc: "Active flagship project combining modern full-stack engineering with Large Language Models. Built to bridge the gap between static coding documentation and personalized 1-on-1 mentorship—allowing learners to follow structured modules, ask contextual questions on code snippets, and receive instant step-by-step guidance.",
+    inProgress: false,
+    shortDesc: "An interactive AI-powered coding tutorial and learning platform designed to make programming concepts accessible through guided explanations, structured lessons, and intelligent code assistance.",
+    fullDesc: "Programming education project combining modern full-stack engineering with Large Language Models. Built to bridge the gap between static coding documentation and personalized 1-on-1 mentorship—allowing learners to follow structured modules, ask contextual questions on code snippets, and receive instant step-by-step guidance.",
     tech: ["React", "TypeScript", "Python", "FastAPI", "Gemini", "LangChain"],
     githubUrl: null,
     liveUrl: null,
@@ -56,7 +94,7 @@ export const PROJECTS = [
       "Built intelligent code explanation, guided hint progression, and real-time concept breakdown workflows",
       "Focused on clean modular API design, responsive UX, and extensible curriculum authoring"
     ],
-    metrics: "IN PROGRESS • AI-Powered Coding Education"
+    metrics: "AI-Powered Coding Education"
   },
   {
     id: "cardiac-segmentation",
@@ -284,6 +322,7 @@ export const PROJECTS = [
 export const PROJECT_FILTERS = [
   "All",
   "Featured",
+  "In Progress",
   "Hackathons",
   "Hackathon Wins",
   "Generative AI",
