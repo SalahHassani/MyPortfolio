@@ -38,16 +38,16 @@ export const GITHUB_HIGHLIGHTS = {
       lang: "TypeScript / Python"
     },
     {
-      name: "Human-AI-Decision-Platform",
-      status: "Live Render App",
-      desc: "Multi-round human-AI decision experiment platform with FastAPI, WebSockets & PostgreSQL.",
-      lang: "Python / React"
+      name: "AlphaMind",
+      status: "Active Build",
+      desc: "Quantitative research and paper trading with delayed market data.",
+      lang: "Python"
     },
     {
-      name: "Human-AI-Interaction-Lab",
-      status: "Live Vercel App",
-      desc: "Advanced web application exploring human-AI interaction dynamics hosted on Vercel.",
-      lang: "TypeScript / React"
+      name: "SkyVision",
+      status: "Hackathon Winner",
+      desc: "Cloud classification from all-sky images at TU Berlin.",
+      lang: "Python / PyTorch"
     },
     {
       name: "Cardiac-Image-Segmentation",
