@@ -67,7 +67,7 @@ export default function Hero({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F07845]/10 border border-[#F07845]/30 text-[#C2410C] text-xs font-mono font-medium hover:bg-[#F07845]/15 transition-colors"
               >
                 <Zap className="w-3.5 h-3.5 text-[#F07845]" />
-                <span>Building: AI Coding Tutorial Site</span>
+                <span>Building: Memory Engine &amp; AlphaMind</span>
               </button>
             </div>
 
@@ -161,7 +161,7 @@ export default function Hero({
                 className="inline-flex items-center gap-2 hover:text-[#3867F5] transition-colors"
               >
                 <Github className="w-4 h-4 text-[#182B49]" />
-                <span className="font-mono">github.com/SalahHassani (SHassani)</span>
+                <span className="font-mono">github.com/{personal.githubHandle}</span>
               </a>
               <span className="text-[#CBD5E1] hidden sm:inline">•</span>
               <a
@@ -245,10 +245,10 @@ export default function Hero({
                   <span className="text-slate-300">2026</span>
                 </div>
                 <h3 className="text-sm font-bold text-white">
-                  AI Coding Tutorial Platform
+                  Memory Engine &amp; AlphaMind
                 </h3>
                 <p className="text-xs text-slate-200 mt-1 leading-relaxed">
-                  Interactive AI-assisted programming learning platform combining structured lessons with Gemini &amp; LangChain code mentorship.
+                  A private desktop journal with local AI and a research platform for testing trading strategies with simulated funds.
                 </p>
               </div>
 
