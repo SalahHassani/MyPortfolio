@@ -24,8 +24,8 @@ import ProjectModal from './components/projects/ProjectModal';
 import CvModal from './components/common/CvModal';
 import Footer from './components/layout/Footer';
 
-const SECTION_IDS = ["about", "stack", "profile-visualizations", "projects", "experience", "interests", "contact"];
-const REVEAL_SECTION_IDS = ["stack", "profile-visualizations", "projects", "experience", "interests", "contact"];
+const SECTION_IDS = ["about", "stack", "profile-visualizations", "projects", "achievements", "experience", "interests", "contact"];
+const REVEAL_SECTION_IDS = ["stack", "profile-visualizations", "projects", "achievements", "experience", "interests", "contact"];
 
 export default function App() {
   const [activeProjectFilter, setActiveProjectFilter] = useState("All");
@@ -41,10 +41,11 @@ export default function App() {
   const navItems = useMemo(
     () => [
       { id: "about", label: "About" },
-      { id: "stack", label: "Tech Stack" },
+      { id: "stack", label: "Skills" },
       { id: "projects", label: "Projects" },
-      { id: "experience", label: "Experience & Edu" },
-      { id: "interests", label: "Interests & Lang" },
+      { id: "achievements", label: "Achievements" },
+      { id: "experience", label: "Experience" },
+      { id: "interests", label: "Interests" },
       { id: "contact", label: "Contact" }
     ],
     []
@@ -204,6 +205,8 @@ export default function App() {
           onSelectProject={setSelectedProject}
         />
 
+        <Achievements onSelectProject={setSelectedProject} />
+
         <Experience timelineItems={TIMELINE_ITEMS} />
 
         <Research
@@ -236,5 +239,48 @@ export default function App() {
         projects={PROJECTS}
       />
     </div>
+  );
+}
+
+function Achievements({ onSelectProject }) {
+  const winner = PROJECTS.find(project => project.id === "skyvision");
+  const awards = [
+    {
+      label: "1st place · December 2026",
+      title: "TU Berlin Machine Learning Hackathon",
+      description: "Our team won first place overall among 25 teams. SkyVision classified seven cloud types and scored 93.8% macro F1 on the hidden test set.",
+      project: winner
+    },
+    {
+      label: "Full scholarship",
+      title: "Stipendium Hungaricum",
+      description: "I received a Hungarian government scholarship for my B.Sc. in Computer Science at Eötvös Loránd University and graduated with a GPA of 4.22 out of 5."
+    },
+    {
+      label: "International exchange · Romania",
+      title: "Erasmus+ Youth Exchange",
+      description: "I represented Hungary in “Debatable Me”, an Erasmus+ youth project in Romania."
+    }
+  ];
+
+  return (
+    <section id="achievements" aria-labelledby="achievement-title" className="py-16 bg-slate-50 border-y border-slate-200 text-[#182B49]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="achievement-title" className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-8">Achievements</h2>
+        <div className="grid gap-5 md:grid-cols-3">
+          {awards.map(({ label, title, description, project }) => (
+            <article key={title} className="surface-card rounded-2xl p-6">
+              <p className="text-xs font-mono font-semibold uppercase tracking-wide text-blue-700">{label}</p>
+              <h3 className="mt-3 text-xl font-bold leading-tight">{title}</h3>
+              <p className="mt-3 text-sm text-slate-600 leading-relaxed">{description}</p>
+              {project && (
+                <button type="button" className="mt-5 text-sm font-semibold text-blue-700 hover:underline"
+                  onClick={() => onSelectProject(project)}>View SkyVision →</button>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
