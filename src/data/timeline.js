@@ -1,5 +1,39 @@
 export const TIMELINE_ITEMS = [
   {
+    id: "work-quant",
+    type: "work",
+    isCurrent: true,
+    statusLabel: "Active",
+    role: "Research Engineer",
+    organization: "QuantSingularity",
+    websiteUrl: "https://github.com/QuantSingularity",
+    period: "Present",
+    impactTags: ["Python", "Machine Learning", "Quantitative Finance"],
+    summary: "I turn research questions into reproducible Python experiments and test machine learning models for quantitative finance.",
+    highlights: [
+      "Work with the founder on research papers, from the initial idea through model evaluation.",
+      "Added delayed market data and individual paper trading accounts to AlphaMind.",
+      "Made missing backtest measurements explicit so researchers can distinguish them from zero values."
+    ]
+  },
+  {
+    id: "work-schengen",
+    type: "work",
+    isCurrent: true,
+    statusLabel: "Active",
+    role: "Co-Founder · Digital Operations & Technology",
+    organization: "SchengeN Routes",
+    websiteUrl: "https://schengen-routes.vercel.app",
+    period: "Present",
+    impactTags: ["Next.js", "TypeScript", "PostgreSQL", "Docker", "Vercel"],
+    summary: "I lead technology and digital operations for a European travel and relocation startup I co-founded with two partners.",
+    highlights: [
+      "Built the website and an enquiry API that assigns each client request a tracking reference.",
+      "Set up local development with Docker and automated deployments to Vercel.",
+      "Manage brand communications and coordinate with clients."
+    ]
+  },
+  {
     id: "edu-msc",
     type: "education",
     isCurrent: true,
