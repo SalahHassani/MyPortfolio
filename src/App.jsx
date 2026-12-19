@@ -28,7 +28,6 @@ const SECTION_IDS = ["about", "stack", "profile-visualizations", "projects", "ex
 const REVEAL_SECTION_IDS = ["stack", "profile-visualizations", "projects", "experience", "interests", "contact"];
 
 export default function App() {
-  const [activeTechTab, setActiveTechTab] = useState("All");
   const [activeProjectFilter, setActiveProjectFilter] = useState("All");
   const [projectSearchQuery, setProjectSearchQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState(null);
@@ -71,15 +70,15 @@ export default function App() {
 
   const handleSelectSkillCategory = useCallback(
     (category) => {
-      setActiveTechTab(category);
-      scrollToSection("stack");
+      document.getElementById(`skills-${category.replace(/[^a-z0-9]+/gi, "-")}`)?.focus();
     },
-    [scrollToSection]
+    []
   );
 
   const handleSelectProjectCategory = useCallback(
     (category) => {
       setActiveProjectFilter(category);
+      setProjectSearchQuery("");
       scrollToSection("projects");
     },
     [scrollToSection]
@@ -183,8 +182,6 @@ export default function App() {
         <Skills
           techStack={TECH_STACK}
           categories={TECH_CATEGORIES}
-          activeTechTab={activeTechTab}
-          setActiveTechTab={setActiveTechTab}
         />
 
         <TechnicalVisualizations
