@@ -1,4 +1,4 @@
-import { getCategories, matchesProjectFilter } from "./projectCategories";
+import { getCategories, matchesProjectFilter } from "./projectCategories.js";
 
 export function filterProjects(projects, activeProjectFilter, projectSearchQuery) {
   const query = projectSearchQuery.trim().toLowerCase();

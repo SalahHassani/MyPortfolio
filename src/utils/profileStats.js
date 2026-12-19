@@ -1,4 +1,4 @@
-import { getCategories, SPECIAL_FILTERS } from "./projectCategories";
+import { getCategories, SPECIAL_FILTERS } from "./projectCategories.js";
 
 export function getSkillCategoryCounts(techStack, categories = []) {
   const countsMap = new Map();
