@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Sparkles, Heart, Globe } from 'lucide-react';
+import { BookOpen, Sparkles, Heart, Globe, Languages } from 'lucide-react';
 
 export default function Research({
   academicInterests,
@@ -51,7 +51,8 @@ export default function Research({
             </div>
           </div>
 
-          <div className="lg:col-span-6 surface-card rounded-2xl p-6 sm:p-8">
+          <div className="lg:col-span-6 surface-card rounded-2xl p-6 sm:p-8 flex flex-col">
+            <div className="flex-1 flex flex-col">
             <div className="flex items-center justify-between mb-2">
               <div className="inline-flex items-center gap-2 text-[#3867F5] font-mono text-xs font-semibold uppercase tracking-widest">
                 <Globe className="w-4 h-4" />
@@ -66,11 +67,11 @@ export default function Research({
               Fluent across South Asian and international academic/engineering languages, alongside active German studies in Berlin.
             </p>
 
-            <div className="space-y-4">
+            <div className="flex-1 flex flex-col gap-4">
               {languages.map((lang) => (
                 <div
                   key={lang.name}
-                  className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2"
+                  className="flex-1 flex flex-col justify-center gap-2 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]"
                 >
                   <div className="flex items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-2.5">
@@ -90,15 +91,23 @@ export default function Research({
                 </div>
               ))}
             </div>
+            </div>
 
-            <div className="mt-4 p-3.5 rounded-xl border border-[#E2E8F0] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
-              <span className="font-bold text-[#182B49]">Other languages</span>
-              {otherLanguages.map((lang) => (
-                <span key={lang.name} className="text-[#334155] whitespace-nowrap">
-                  {lang.name}{" "}
-                  <span className="font-mono text-xs text-[#475569]">{lang.badge}</span>
-                </span>
-              ))}
+            <div className="mt-8 pt-6 border-t border-[#E2E8F0]">
+              <div className="inline-flex items-center gap-2 text-[#182B49] font-mono text-xs font-semibold uppercase tracking-widest mb-3">
+                <Languages className="w-4 h-4 text-[#F07845]" />
+                <span>Other Languages</span>
+              </div>
+              <div className="flex flex-wrap gap-2.5">
+                {otherLanguages.map((lang) => (
+                  <span
+                    key={lang.name}
+                    className="px-3.5 py-2 rounded-xl text-xs font-mono font-medium bg-[#F8FAFC] border border-[#E2E8F0] text-[#182B49]"
+                  >
+                    {lang.name} <span className="text-[#64748B]">{lang.badge}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
