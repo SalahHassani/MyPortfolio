@@ -74,6 +74,14 @@ export const LANGUAGES = [
   { name: "German", level: "A1 — Beginner (Studying in Berlin)", percent: 26, badge: "A1" }
 ];
 
+// Shown together in one block under the main languages
+export const OTHER_LANGUAGES = [
+  { name: "Hindi", badge: "B1" },
+  { name: "Balochi", badge: "A2" },
+  { name: "Pashto", badge: "A1" },
+  { name: "Sindhi", badge: "A1" }
+];
+
 export const PERSONAL_INTERESTS = [
   "AI Research & Emerging Technologies",
   "Open-Source Software & Collaboration",

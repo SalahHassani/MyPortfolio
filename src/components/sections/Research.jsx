@@ -4,7 +4,8 @@ import { BookOpen, Sparkles, Heart, Globe } from 'lucide-react';
 export default function Research({
   academicInterests,
   personalInterests,
-  languages
+  languages,
+  otherLanguages
 }) {
   return (
     <section id="interests" className="py-20 bg-[#FFFFFF] border-t border-[#E2E8F0]">
@@ -56,7 +57,7 @@ export default function Research({
                 <Globe className="w-4 h-4" />
                 <span>Multilingual Communication</span>
               </div>
-              <span className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#182B49] text-white">
+              <span className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#182B49] text-white whitespace-nowrap">
                 {languages.length} Languages
               </span>
             </div>
@@ -71,14 +72,14 @@ export default function Research({
                   key={lang.name}
                   className="p-3.5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2"
                 >
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center justify-between gap-3 text-sm">
                     <div className="flex items-center gap-2.5">
                       <span className="px-2 py-0.5 rounded text-xs font-mono font-semibold bg-[#182B49] text-white">
                         {lang.badge}
                       </span>
                       <span className="font-bold text-[#182B49]">{lang.name}</span>
                     </div>
-                    <span className="font-mono text-xs text-[#475569]">{lang.level}</span>
+                    <span className="font-mono text-xs text-[#475569] text-right">{lang.level}</span>
                   </div>
                   <div className="w-full h-2 rounded-full bg-[#E2E8F0] overflow-hidden">
                     <div
@@ -87,6 +88,16 @@ export default function Research({
                     />
                   </div>
                 </div>
+              ))}
+            </div>
+
+            <div className="mt-4 p-3.5 rounded-xl border border-[#E2E8F0] flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
+              <span className="font-bold text-[#182B49]">Other languages</span>
+              {otherLanguages.map((lang) => (
+                <span key={lang.name} className="text-[#334155] whitespace-nowrap">
+                  {lang.name}{" "}
+                  <span className="font-mono text-xs text-[#475569]">{lang.badge}</span>
+                </span>
               ))}
             </div>
           </div>

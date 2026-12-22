@@ -5,6 +5,7 @@ import {
   GITHUB_HIGHLIGHTS,
   ACADEMIC_INTERESTS,
   LANGUAGES,
+  OTHER_LANGUAGES,
   PERSONAL_INTERESTS
 } from './data/portfolio';
 import { TECH_STACK, TECH_CATEGORIES } from './data/skills';
@@ -220,6 +221,7 @@ export default function App() {
           academicInterests={ACADEMIC_INTERESTS}
           personalInterests={PERSONAL_INTERESTS}
           languages={LANGUAGES}
+          otherLanguages={OTHER_LANGUAGES}
         />
 
         <Contact
