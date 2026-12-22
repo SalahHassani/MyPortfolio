@@ -3,7 +3,6 @@ import {
   Terminal,
   Copy,
   Check,
-  Phone,
   Github,
   Linkedin,
   FileText,
@@ -108,19 +107,6 @@ export default function Contact({
                 >
                   {copiedEmail ? <Check className="w-4 h-4 text-[#16A34A]" /> : <Copy className="w-4 h-4" />}
                 </button>
-              </div>
-
-              <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between">
-                <div>
-                  <p className="text-xs font-mono text-[#64748B]">Phone (Berlin, Germany)</p>
-                  <a
-                    href="tel:+4915206762522"
-                    className="text-sm font-mono font-medium text-[#182B49] hover:text-[#3867F5] transition-colors mt-0.5 block focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3867F5] rounded-sm"
-                  >
-                    {personal.phone}
-                  </a>
-                </div>
-                <Phone className="w-4 h-4 text-[#F07845]" />
               </div>
 
               <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap gap-2.5">

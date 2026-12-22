@@ -16,7 +16,6 @@ export const PERSONAL_INFO = {
   university: "Freie Universität Berlin",
   availability: "Open to AI / ML & Software Engineering Roles (Berlin / Remote)",
   email: "salau02@zedat.fu-berlin.de",
-  phone: "+49 152 0676 2522",
   github: "https://github.com/SalahHassani",
   linkedin: "https://www.linkedin.com/in/salah-uddin-539147256",
   legacyPortfolio: "https://salahhassani.github.io/MyPortfolio/",

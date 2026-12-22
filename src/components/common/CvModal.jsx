@@ -72,7 +72,6 @@ export default function CvModal({
             </p>
             <div className="flex flex-wrap gap-x-5 gap-y-1.5 text-xs font-mono text-[#475569] mt-3 break-all">
               <span>{personal.location}</span>
-              <span>{personal.phone}</span>
               <a href={`mailto:${personal.email}`}>{personal.email}</a>
               <a href="https://salahuddin.me">salahuddin.me</a>
               <a href={personal.github}>github.com/SalahHassani</a>
