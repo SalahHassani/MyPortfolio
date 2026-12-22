@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Star, Sparkle, Globe, Github, Trophy } from 'lucide-react';
-import ProjectBadges from './ProjectBadges';
 import { getCategories } from '../../utils/projectCategories';
 
 export default function ProjectModal({ project, onClose }) {
@@ -46,7 +45,12 @@ export default function ProjectModal({ project, onClose }) {
                   {cat}
                 </span>
               ))}
-              <ProjectBadges project={project} />
+              {project.inProgress && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1 rounded bg-[#F07845]/10 text-[#C2410C] border border-[#F07845]/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F07845]" />
+                  In Progress
+                </span>
+              )}
               {project.featured && (
                 <span className="inline-flex items-center gap-1 text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-[#3867F5]/10 text-[#3867F5] border border-[#3867F5]/25">
                   <Star className="w-3 h-3" />

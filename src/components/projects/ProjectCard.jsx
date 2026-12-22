@@ -9,7 +9,6 @@ import {
   Trophy
 } from 'lucide-react';
 
-import ProjectBadges from './ProjectBadges';
 import { getCategories } from '../../utils/projectCategories';
 
 export default function ProjectCard({
@@ -42,10 +41,8 @@ export default function ProjectCard({
             }`}
           />
 
-          <div className="p-6 pb-4 lg:grid lg:grid-cols-[3fr_2fr] lg:gap-8 lg:items-center">
-            <div>
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              <ProjectBadges project={project} dark />
+          <div className="p-6 pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               {/* <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
                 {project.category}
               </span> */}
@@ -54,7 +51,12 @@ export default function ProjectCard({
                   {cat}
                 </span>
               ))}
-              {!project.inProgress && (
+              {project.inProgress ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#F07845] text-white">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                  In Progress
+                </span>
+              ) : (
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-[#3867F5]/25 text-[#93C5FD] border border-[#3867F5]/40">
                   <Star className="w-3 h-3 fill-[#F07845] text-[#F07845]" />
                   Featured
@@ -79,28 +81,20 @@ export default function ProjectCard({
             <p className="text-slate-200 text-sm leading-relaxed mt-2.5">
               {project.shortDesc}
             </p>
-            </div>
 
-            <div className="mt-4 lg:mt-0 p-3 rounded-xl bg-white/[0.06] border border-white/10">
+            <div className="mt-4 p-3 rounded-xl bg-white/[0.06] border border-white/10">
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#93C5FD] mb-1.5">
                 <Code2 className="w-3 h-3 text-[#F07845]" />
                 <span>Key Implementation</span>
               </div>
-              <ul className="space-y-1.5">
-                {project.architecture.slice(0, 3).map((point) => (
-                  <li
-                    key={point}
-                    className="text-xs text-slate-200 leading-relaxed line-clamp-2"
-                  >
-                    {point}
-                  </li>
-                ))}
-              </ul>
+              <p className="text-xs text-slate-200 leading-relaxed line-clamp-2">
+                {project.architecture[0]}
+              </p>
             </div>
           </div>
         </div>
 
-        <div className="px-6 py-4 border-t border-white/10 space-y-3 lg:space-y-0 lg:flex lg:items-center lg:justify-between lg:gap-6">
+        <div className="px-6 pb-6 pt-3 border-t border-white/10 space-y-4">
           <div className="flex flex-wrap gap-1.5">
             {project.tech.map((t) => (
               <span
@@ -112,7 +106,7 @@ export default function ProjectCard({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex flex-wrap items-center gap-2">
               {project.githubUrl && (
                 <a
@@ -192,7 +186,12 @@ export default function ProjectCard({
                   {cat}
                 </span>
               ))}
-              <ProjectBadges project={project} />
+              {project.inProgress && (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-md bg-[#F07845]/10 text-[#C2410C] border border-[#F07845]/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#F07845]" />
+                  In Progress
+                </span>
+              )}
               {project.featured && !project.inProgress && (
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#3867F5]/10 text-[#3867F5] border border-[#3867F5]/25">
                   <Star className="w-3 h-3" />
