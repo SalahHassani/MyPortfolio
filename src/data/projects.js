@@ -57,6 +57,29 @@ export const PROJECTS = [
     metrics: "Sandbox payments • Not merged yet"
   },
   {
+    id: "skyvision",
+    title: "SkyVision",
+    subtitle: "Winning Project · TU Berlin ML Hackathon | Cloud-Type Classification with PyTorch, timm & scikit-learn",
+    categories: ["Computer Vision", "AI & Deep Learning", "Data Science & Analytics"],
+    featured: false,
+    hackathon: true,
+    hackathonWin: true,
+    inProgress: false,
+    shortDesc: "Winning project of the TU Berlin Machine Learning Hackathon: a computer vision system that classifies 7 cloud types from 180° fisheye sky images, built in one day. It reached the top-5 final with 3rd place on the hidden test set and won after the final pitch.",
+    fullDesc: "Team project that won the TU Berlin Machine Learning Hackathon (Dec 2026). Classifies all-sky camera images into 7 cloud classes, scored by Macro-F1 on a heavily imbalanced dataset (1,733 images) whose test images came from unseen days. I built the frozen-backbone pipeline (CLIP, DINOv2, SigLIP + logistic regression), the grouped cross-validation, the data exploration and the explainability tools. The team's final model averaged fine-tuned ConvNeXt and DINOv2 models with a frozen DINOv2 classifier, scoring 95.60% Macro-F1 on the validation set and 93.8% on the hidden test set (3rd place on the leaderboard), and our pitch won 1st place overall.",
+    tech: ["Python", "PyTorch", "timm", "scikit-learn", "NumPy", "pandas", "Matplotlib", "Google Colab", "Git"],
+    githubUrl: "https://github.com/SalahHassani/SkyVision",
+    liveUrl: null,
+    architecture: [
+      "Built a feature-extraction pipeline on frozen pretrained vision models (CLIP ViT-B, DINOv2 ViT-B/L, SigLIP SO400M) at up to 448 px from full-resolution fisheye images, with logistic-regression classifiers",
+      "Exploited rotation invariance of the sky: trained and predicted on 8 rotated or mirrored views per image (test-time augmentation), improving Macro-F1 by about 2.6 points",
+      "Designed leakage-safe evaluation with near-duplicate grouping and stratified grouped 5-fold cross-validation over all 1,381 labelled images, instead of tuning to a noisy 175-image validation leaderboard",
+      "Benchmarked physics features, a ResNet-18 trained from scratch (0.62), fine-tuned CNNs and frozen transformers (0.92+), and tested self-training on unlabelled images from the unseen days",
+      "Added explainability with occlusion maps, out-of-fold confusion analysis and a gallery of the model's most confident mistakes, and logged every experiment and model to Google Drive"
+    ],
+    metrics: "🏆 1ST PLACE OUT OF 25 TEAMS (100+ PARTICIPANTS) • 93.8% MACRO-F1 (TEST)",
+  },
+  {
     id: "alphamind",
     title: "AlphaMind",
     subtitle: "QuantSingularity · Quantitative research and paper trading",
@@ -331,29 +354,6 @@ export const PROJECTS = [
       "Built an evaluation set of fake labelled German letters to measure leaks and recall per data type"
     ],
     metrics: "6-HOUR HACKATHON BUILD • 100% LOCAL BY DEFAULT"
-  },
-  {
-    id: "skyvision",
-    title: "SkyVision",
-    subtitle: "Winning Project · TU Berlin ML Hackathon | Cloud-Type Classification with PyTorch, timm & scikit-learn",
-    categories: ["Computer Vision", "AI & Deep Learning", "Data Science & Analytics"],
-    featured: true,
-    hackathon: true,
-    hackathonWin: true,
-    inProgress: false,
-    shortDesc: "Winning project of the TU Berlin Machine Learning Hackathon: a computer vision system that classifies 7 cloud types from 180° fisheye sky images, built in one day. It reached the top-5 final with 3rd place on the hidden test set and won after the final pitch.",
-    fullDesc: "Team project that won the TU Berlin Machine Learning Hackathon (Dec 2026). Classifies all-sky camera images into 7 cloud classes, scored by Macro-F1 on a heavily imbalanced dataset (1,733 images) whose test images came from unseen days. I built the frozen-backbone pipeline (CLIP, DINOv2, SigLIP + logistic regression), the grouped cross-validation, the data exploration and the explainability tools. The team's final model averaged fine-tuned ConvNeXt and DINOv2 models with a frozen DINOv2 classifier, scoring 95.60% Macro-F1 on the validation set and 93.8% on the hidden test set (3rd place on the leaderboard), and our pitch won 1st place overall.",
-    tech: ["Python", "PyTorch", "timm", "scikit-learn", "NumPy", "pandas", "Matplotlib", "Google Colab", "Git"],
-    githubUrl: "https://github.com/SalahHassani/SkyVision",
-    liveUrl: null,
-    architecture: [
-      "Built a feature-extraction pipeline on frozen pretrained vision models (CLIP ViT-B, DINOv2 ViT-B/L, SigLIP SO400M) at up to 448 px from full-resolution fisheye images, with logistic-regression classifiers",
-      "Exploited rotation invariance of the sky: trained and predicted on 8 rotated or mirrored views per image (test-time augmentation), improving Macro-F1 by about 2.6 points",
-      "Designed leakage-safe evaluation with near-duplicate grouping and stratified grouped 5-fold cross-validation over all 1,381 labelled images, instead of tuning to a noisy 175-image validation leaderboard",
-      "Benchmarked physics features, a ResNet-18 trained from scratch (0.62), fine-tuned CNNs and frozen transformers (0.92+), and tested self-training on unlabelled images from the unseen days",
-      "Added explainability with occlusion maps, out-of-fold confusion analysis and a gallery of the model's most confident mistakes, and logged every experiment and model to Google Drive"
-    ],
-    metrics: "🏆 1ST PLACE OUT OF 25 TEAMS (100+ PARTICIPANTS) • 93.8% MACRO-F1 (TEST)",
   }
 ];
 
