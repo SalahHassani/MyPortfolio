@@ -2,7 +2,8 @@ import React, { useMemo } from 'react';
 import { BarChart3, Layers, Trophy, GraduationCap, Award, Globe } from 'lucide-react';
 import {
   getSkillCategoryCounts,
-  getProjectCategoryCounts
+  getProjectCategoryCounts,
+  getTopTechnologies
 } from '../../utils/profileStats';
 import { isFeatured } from '../../utils/projectCategories';
 
@@ -24,6 +25,8 @@ export default function TechnicalVisualizations({
     () => getProjectCategoryCounts(projects, projectFilterCategories),
     [projects, projectFilterCategories]
   );
+
+  const topTech = useMemo(() => getTopTechnologies(projects), [projects]);
 
   const winner = projects.find(project => project.id === "skyvision");
   const achievements = [
@@ -124,6 +127,30 @@ export default function TechnicalVisualizations({
                     </button>
                   );
                 })}
+              </div>
+
+              <div className="mt-6 pt-5 border-t border-[#E2E8F0]">
+                <h3 className="text-xs font-mono font-semibold uppercase tracking-wider text-[#182B49] mb-4">
+                  Most used in projects
+                </h3>
+                <ul className="space-y-3.5">
+                  {topTech.map(({ name, count }) => (
+                    <li key={name}>
+                      <div className="flex items-center justify-between text-xs font-mono mb-1">
+                        <span className="font-medium text-[#182B49]">{name}</span>
+                        <span className="font-semibold text-[#182B49]">
+                          {count} {count === 1 ? "project" : "projects"}
+                        </span>
+                      </div>
+                      <div className="w-full h-1.5 rounded-full bg-[#F1F5F9] overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-[#F07845]"
+                          style={{ width: `${Math.round((count / projects.length) * 100)}%` }}
+                        />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 

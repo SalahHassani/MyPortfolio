@@ -46,6 +46,22 @@ export function getProjectCategoryCounts(projects, filterCategories = []) {
   }));
 }
 
+// The technologies used in the most projects, most used first
+export function getTopTechnologies(projects, limit = 6) {
+  const counts = new Map();
+
+  for (const project of projects) {
+    for (const name of project.tech) {
+      const key = name.toLowerCase();
+      const entry = counts.get(key) || { name, count: 0 };
+      entry.count += 1;
+      counts.set(key, entry);
+    }
+  }
+
+  return [...counts.values()].sort((a, b) => b.count - a.count).slice(0, limit);
+}
+
 export function getProgressionSummary(timelineItems) {
   return {
     total: timelineItems.length,

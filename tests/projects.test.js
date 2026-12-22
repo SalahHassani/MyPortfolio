@@ -25,7 +25,7 @@ test('Hackathon filters reflect project flags', () => {
 });
 
 import { TIMELINE_ITEMS } from '../src/data/timeline.js';
-import { getProjectCategoryCounts, getProgressionSummary } from '../src/utils/profileStats.js';
+import { getProjectCategoryCounts, getTopTechnologies, getProgressionSummary } from '../src/utils/profileStats.js';
 
 test('chart totals agree with each project filter', () => {
   const stats = getProjectCategoryCounts(PROJECTS, PROJECT_FILTERS);
@@ -63,4 +63,9 @@ test('CV lists featured projects first, without repeats', () => {
   assert.equal(new Set(cv).size, cv.length);
   assert.deepEqual(cv.slice(0, layoutFeatured(PROJECTS).length), layoutFeatured(PROJECTS).map(c => c.project));
   assert.equal(joinNames(['A', 'B', 'C']), 'A, B & C');
+});
+
+test('most used technologies ignore letter case and sort by count', () => {
+  const top = getTopTechnologies([{ tech: ['Scikit-learn', 'Python'] }, { tech: ['scikit-learn'] }], 1);
+  assert.deepEqual(top, [{ name: 'Scikit-learn', count: 2 }]);
 });
