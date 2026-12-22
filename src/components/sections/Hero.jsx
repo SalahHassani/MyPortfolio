@@ -114,10 +114,10 @@ export default function Hero({
               </div>
               <div className="surface-card rounded-xl p-3.5 border-l-4 border-l-[#F07845]">
                 <span className="font-heading text-base sm:text-lg font-extrabold text-[#182B49] block">
-                  5 Languages
+                  4 Languages
                 </span>
                 <span className="text-[11px] font-mono text-[#64748B]">
-                  EN, UR, BRH, HI, DE
+                  EN, UR, BRH, DE
                 </span>
               </div>
             </div>

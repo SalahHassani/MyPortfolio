@@ -71,7 +71,6 @@ export const LANGUAGES = [
   { name: "English", level: "C1 — Fluent / Academic", percent: 94, badge: "C1" },
   { name: "Urdu", level: "C1 — Fluent", percent: 94, badge: "C1" },
   { name: "Brahui (Brohi)", level: "Native — Mother Tongue", percent: 100, badge: "Native" },
-  { name: "Hindi", level: "B2 — Upper Intermediate", percent: 78, badge: "B2" },
   { name: "German", level: "A1 — Beginner (Studying in Berlin)", percent: 26, badge: "A1" }
 ];
 
