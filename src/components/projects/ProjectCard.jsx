@@ -53,7 +53,7 @@ export default function ProjectCard({
 
           <div className={`p-6 pb-4 ${isStrip ? "lg:grid lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-8" : ""}`}>
             <div>
-            <div className={`flex flex-wrap items-center gap-2 mb-3 ${isStrip ? "" : "justify-between"}`}>
+            <div className="flex flex-wrap items-center gap-2 mb-3">
               {/* <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
                 {project.category}
               </span> */}
@@ -99,7 +99,7 @@ export default function ProjectCard({
                 <Code2 className="w-3 h-3 text-[#F07845]" />
                 <span>Key Implementation</span>
               </div>
-              <p className={`text-xs text-slate-200 leading-relaxed line-clamp-2 ${isStrip ? "lg:line-clamp-none" : ""}`}>
+              <p className={`text-xs text-slate-200 leading-relaxed line-clamp-3 ${isStrip ? "lg:line-clamp-none" : ""}`}>
                 {project.architecture[0]}
               </p>
             </div>

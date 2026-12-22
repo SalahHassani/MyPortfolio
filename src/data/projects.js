@@ -9,7 +9,7 @@ export const PROJECTS = [
     subtitle: "Local-first AI journal",
     categories: ["Local & Edge AI", "AI Privacy & Security", "Generative AI"],
     inProgress: true,
-    shortDesc: "Record a voice note or write a journal entry, then find it later by meaning. You decide which facts the app remembers.",
+    shortDesc: "Record a voice note or write a journal entry, then find it later by meaning. You decide which facts the app remembers, and everything stays encrypted on your own computer.",
     fullDesc: "Memory Engine builds a personal archive from daily conversations and writing. It suggests facts for review and keeps a history of changes so you can correct what it remembers.",
     tech: ["Python", "FastAPI", "SQLCipher", "faster-whisper", "Ollama", "Tauri", "TypeScript"],
     githubUrl: "https://github.com/SalahHassani/memory-engine",
@@ -51,7 +51,7 @@ export const PROJECTS = [
     githubUrl: "https://github.com/QuantSingularity/Flowlet/tree/shassani",
     liveUrl: null,
     architecture: [
-      "Post every payment, refund and reversal to a double-entry ledger in integer minor units.",
+      "Post every payment, refund and reversal to a double-entry ledger, so every balance can be traced back to its entries.",
       "Protect payments against duplicate requests and reconcile them with signed provider webhooks.",
       "Built a responsive operator console with role-based access."
     ],
