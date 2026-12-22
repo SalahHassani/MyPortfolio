@@ -67,7 +67,7 @@ export default function Hero({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F07845]/10 border border-[#F07845]/30 text-[#C2410C] text-xs font-mono font-medium hover:bg-[#F07845]/15 transition-colors"
               >
                 <Zap className="w-3.5 h-3.5 text-[#F07845]" />
-                <span>Building: Memory Engine &amp; AlphaMind</span>
+                <span>See what I'm building</span>
               </button>
             </div>
 
@@ -245,10 +245,10 @@ export default function Hero({
                   <span className="text-slate-300">2026</span>
                 </div>
                 <h3 className="text-sm font-bold text-white">
-                  Memory Engine &amp; AlphaMind
+                  Memory Engine, CostraMesh &amp; Flowlet
                 </h3>
                 <p className="text-xs text-slate-200 mt-1 leading-relaxed">
-                  A private desktop journal with local AI and a research platform for testing trading strategies with simulated funds.
+                  A private desktop journal with local AI, a shared workspace for people and AI agents, and an embedded finance platform.
                 </p>
               </div>
 

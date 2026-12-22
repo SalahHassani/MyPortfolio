@@ -29,7 +29,7 @@ test('chart totals agree with each project filter', () => {
     assert.equal(count, filterProjects(PROJECTS, category, '').length);
   }
   assert.deepEqual(filterProjects(PROJECTS, 'In Progress', '').map(p => p.title).sort(),
-    ['AlphaMind', 'Memory Engine']);
+    ['CostraMesh', 'Flowlet', 'Memory Engine']);
 });
 
 test('both work roles count alongside current studies', () => {

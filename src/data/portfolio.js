@@ -7,7 +7,7 @@ export const PERSONAL_INFO = {
   brandTag: "SH.dev",
   headline: "M.Sc. Data Science Student | AI & Machine Learning | Full-Stack Software Engineer",
   roles: [
-    "Currently Building: Memory Engine & AlphaMind",
+    "Currently Building: Memory Engine, CostraMesh & Flowlet",
     "M.Sc. Data Science Student @ Freie Universität Berlin",
     "AI, Computer Vision & Generative AI Researcher",
     "Python, FastAPI, TypeScript & Java/Spring Boot Engineer"
@@ -15,7 +15,7 @@ export const PERSONAL_INFO = {
   bio: "Computer Science graduate (ELTE, Stipendium Hungaricum Scholar) and current M.Sc. Data Science student at Freie Universität Berlin. Combining backend and full-stack software engineering experience (Java, Spring Boot, FastAPI, TypeScript) with applied AI/ML research across Transformer-based medical image segmentation, Stable Diffusion pipelines, LLM-powered coding education tools, and data engineering workflows.",
   location: "Berlin, Germany",
   university: "Freie Universität Berlin",
-  currentBuild: "Memory Engine & AlphaMind (Active Development)",
+  currentBuild: "Memory Engine, CostraMesh & Flowlet (Active Development)",
   availability: "Open to AI / ML & Software Engineering Roles (Berlin / Remote)",
   email: "salau02@zedat.fu-berlin.de",
   phone: "+49 152 0676 2522",
@@ -32,14 +32,8 @@ export const GITHUB_HIGHLIGHTS = {
   tagline: "AI Systems, Deep Learning Research, FastAPI Backends & Interactive Coding Education",
   pinnedFocus: [
     {
-      name: "Memory Engine",
-      status: "Active Build",
-      desc: "Local-first desktop journal with encrypted storage and semantic search.",
-      lang: "TypeScript / Python"
-    },
-    {
       name: "AlphaMind",
-      status: "Active Build",
+      status: "Complete",
       desc: "Quantitative research and paper trading with delayed market data.",
       lang: "Python"
     },
@@ -48,6 +42,12 @@ export const GITHUB_HIGHLIGHTS = {
       status: "Hackathon Winner",
       desc: "Cloud classification from all-sky images at TU Berlin.",
       lang: "Python / PyTorch"
+    },
+    {
+      name: "Human-AI Decision Platform",
+      status: "Complete",
+      desc: "Real-time group decision experiments with human and AI participants.",
+      lang: "Python / React"
     },
     {
       name: "Cardiac-Image-Segmentation",

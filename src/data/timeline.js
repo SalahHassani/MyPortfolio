@@ -13,7 +13,8 @@ export const TIMELINE_ITEMS = [
     highlights: [
       "Work with the founder on research papers, from the initial idea through model evaluation.",
       "Added delayed market data and individual paper trading accounts to AlphaMind.",
-      "Made missing backtest measurements explicit so researchers can distinguish them from zero values."
+      "Made missing backtest measurements explicit so researchers can distinguish them from zero values.",
+      "Building Flowlet's double-entry ledger, payments API and operator console (in progress)."
     ]
   },
   {
