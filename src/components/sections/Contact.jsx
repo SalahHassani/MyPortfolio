@@ -3,6 +3,8 @@ import {
   Terminal,
   Copy,
   Check,
+  MapPin,
+  Briefcase,
   Github,
   Linkedin,
   FileText,
@@ -17,6 +19,11 @@ export default function Contact({
   onCopyEmail,
   onOpenCv
 }) {
+  const details = [
+    { icon: MapPin, label: "Based in", value: personal.location },
+    { icon: Briefcase, label: "Open to", value: personal.availability.replace(/^Open to /, "") }
+  ];
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -77,7 +84,7 @@ export default function Contact({
     <section id="contact" className="py-20 bg-[#F8FAFC] border-t border-[#E2E8F0]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 flex flex-col gap-6">
             <div>
               <div className="inline-flex items-center gap-2 text-[#3867F5] font-mono text-xs font-semibold uppercase tracking-widest mb-2">
                 <Terminal className="w-4 h-4" />
@@ -91,7 +98,7 @@ export default function Contact({
               </p>
             </div>
 
-            <div className="surface-card rounded-2xl p-5 space-y-4">
+            <div className="surface-card rounded-2xl p-5 flex-1 flex flex-col justify-between gap-4">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-xs font-mono text-[#64748B]">University / Direct Email</p>
@@ -109,7 +116,20 @@ export default function Contact({
                 </button>
               </div>
 
-              <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap gap-2.5">
+              {details.map(({ icon: Icon, label, value }) => (
+                <div
+                  key={label}
+                  className="pt-4 border-t border-[#E2E8F0] flex items-center justify-between gap-4"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-mono text-[#64748B]">{label}</p>
+                    <p className="text-sm font-medium text-[#182B49] mt-0.5 leading-relaxed">{value}</p>
+                  </div>
+                  <Icon className="w-4 h-4 text-[#F07845] shrink-0" aria-hidden="true" />
+                </div>
+              ))}
+
+              <div className="pt-4 border-t border-[#E2E8F0] flex flex-wrap gap-2.5">
                 <a
                   href={personal.github}
                   target="_blank"
@@ -143,9 +163,9 @@ export default function Contact({
           <div className="lg:col-span-7">
             <form
               onSubmit={handleContactSubmit}
-              className="surface-card rounded-2xl p-6 sm:p-8 space-y-5"
+              className="surface-card rounded-2xl p-6 sm:p-8 h-full flex flex-col gap-5"
             >
-              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-4">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-[#E2E8F0] pb-4">
                 <div className="flex items-center gap-2 font-mono text-xs text-[#182B49]">
                   <span className="px-2 py-0.5 rounded bg-[#182B49] text-white font-semibold">
                     POST
@@ -202,7 +222,7 @@ export default function Contact({
                 />
               </div>
 
-              <div>
+              <div className="flex-1 flex flex-col">
                 <label htmlFor="contact-message" className="block text-xs font-mono font-medium text-[#182B49] mb-1.5">
                   Message *
                 </label>
@@ -213,7 +233,7 @@ export default function Contact({
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Hi Salah, I saw your work on Human-AI Decision Experiment Platform..."
-                  className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#182B49] placeholder-[#94A3B8] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#3867F5] focus:ring-2 focus:ring-[#3867F5]/15 transition-all resize-none"
+                  className="flex-1 w-full px-4 py-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-sm text-[#182B49] placeholder-[#94A3B8] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#3867F5] focus:ring-2 focus:ring-[#3867F5]/15 transition-all resize-none"
                 />
               </div>
 
