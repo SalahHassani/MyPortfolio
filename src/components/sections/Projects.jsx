@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { FolderGit2, Search, X, Star, RotateCcw } from 'lucide-react';
 import ProjectCard from '../projects/ProjectCard';
+import { layoutFeatured } from '../../utils/featuredLayout';
 import { filterProjects } from '../../utils/projectFilters';
 import { matchesProjectFilter } from '../../utils/projectCategories';
 
@@ -14,7 +15,7 @@ export default function Projects({
   onSelectProject
 }) {
   const featuredProjects = useMemo(() => {
-    return projects.filter((p) => p.featured);
+    return layoutFeatured(projects);
   }, [projects]);
 
   // Only show filter buttons that match at least one project ("All" always shows)
@@ -89,13 +90,14 @@ export default function Projects({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {featuredProjects.map((project, idx) => (
+            <div className="grid grid-cols-1 lg:grid-cols-6 gap-6">
+              {featuredProjects.map(({ project, perRow }, idx) => (
                 <ProjectCard
                   key={project.id}
                   project={project}
                   index={idx}
                   variant="featured"
+                  perRow={perRow}
                   onSelectProject={onSelectProject}
                 />
               ))}

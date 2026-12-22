@@ -61,7 +61,7 @@ export const PROJECTS = [
     title: "SkyVision",
     subtitle: "Winning Project · TU Berlin ML Hackathon | Cloud-Type Classification with PyTorch, timm & scikit-learn",
     categories: ["Computer Vision", "AI & Deep Learning", "Data Science & Analytics"],
-    featured: false,
+    featured: true,
     hackathon: true,
     hackathonWin: true,
     inProgress: false,

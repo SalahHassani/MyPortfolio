@@ -11,10 +11,18 @@ import {
 
 import { getCategories } from '../../utils/projectCategories';
 
+// Width of a featured card in the six-column row, by how many share the row
+const FEATURED_SPAN = {
+  1: "lg:col-span-6",
+  2: "lg:col-span-3",
+  3: "lg:col-span-2"
+};
+
 export default function ProjectCard({
   project,
   index = 0,
   variant = "standard",
+  perRow = 3,
   onSelectProject
 }) {
   const handleKeyDown = (e) => {
@@ -25,6 +33,8 @@ export default function ProjectCard({
   };
 
   if (variant === "featured") {
+    const isStrip = perRow === 1;
+
     return (
       <article
         onClick={() => onSelectProject(project)}
@@ -32,7 +42,7 @@ export default function ProjectCard({
         tabIndex={0}
         role="button"
         aria-label={`Inspect ${project.title} details`}
-        className="rounded-2xl bg-[#182B49] text-white border border-[#182B49] hover:border-[#3867F5] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3867F5]"
+        className={`${FEATURED_SPAN[perRow]} rounded-2xl bg-[#182B49] text-white border border-[#182B49] hover:border-[#3867F5] shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-200 cursor-pointer flex flex-col justify-between overflow-hidden group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3867F5]`}
       >
         <div>
           <div
@@ -41,8 +51,9 @@ export default function ProjectCard({
             }`}
           />
 
-          <div className="p-6 pb-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div className={`p-6 pb-4 ${isStrip ? "lg:grid lg:grid-cols-[3fr_2fr] lg:items-center lg:gap-8" : ""}`}>
+            <div>
+            <div className={`flex flex-wrap items-center gap-2 mb-3 ${isStrip ? "" : "justify-between"}`}>
               {/* <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded bg-white/10 text-[#93C5FD] border border-white/15">
                 {project.category}
               </span> */}
@@ -81,20 +92,21 @@ export default function ProjectCard({
             <p className="text-slate-200 text-sm leading-relaxed mt-2.5">
               {project.shortDesc}
             </p>
+            </div>
 
-            <div className="mt-4 p-3 rounded-xl bg-white/[0.06] border border-white/10">
+            <div className={`mt-4 p-3 rounded-xl bg-white/[0.06] border border-white/10 ${isStrip ? "lg:mt-0" : ""}`}>
               <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#93C5FD] mb-1.5">
                 <Code2 className="w-3 h-3 text-[#F07845]" />
                 <span>Key Implementation</span>
               </div>
-              <p className="text-xs text-slate-200 leading-relaxed line-clamp-2">
+              <p className={`text-xs text-slate-200 leading-relaxed line-clamp-2 ${isStrip ? "lg:line-clamp-none" : ""}`}>
                 {project.architecture[0]}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="px-6 pb-6 pt-3 border-t border-white/10 space-y-4">
+        <div className={`px-6 pb-6 pt-3 border-t border-white/10 space-y-4 ${isStrip ? "lg:flex lg:items-center lg:justify-between lg:gap-6 lg:space-y-0 lg:py-4" : ""}`}>
           <div className="flex flex-wrap gap-1.5">
             {project.tech.map((t) => (
               <span
@@ -106,7 +118,7 @@ export default function ProjectCard({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div className={`flex flex-wrap items-center justify-between gap-2 pt-1 ${isStrip ? "lg:gap-5 lg:pt-0 lg:shrink-0" : ""}`}>
             <div className="flex flex-wrap items-center gap-2">
               {project.githubUrl && (
                 <a

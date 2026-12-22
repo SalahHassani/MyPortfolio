@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PROJECTS, PROJECT_FILTERS, CV_PROJECT_IDS } from '../src/data/projects.js';
+import { layoutFeatured } from '../src/utils/featuredLayout.js';
 import { filterProjects } from '../src/utils/projectFilters.js';
 
 test('All includes every project and recent additions are searchable', () => {
@@ -40,4 +41,13 @@ test('both work roles count alongside current studies', () => {
   assert.equal(getProgressionSummary(TIMELINE_ITEMS).currentCount, 3);
   assert.deepEqual(TIMELINE_ITEMS.filter(i => i.isCurrent && i.type === 'work')
     .map(i => i.organization).sort(), ['QuantSingularity', 'SchengeN Routes']);
+});
+
+test('featured cards fill every row, with SkyVision last', () => {
+  const win = { id: 'win', featured: true };
+  const rows = (n) => layoutFeatured([win, ...Array.from({ length: n }, (_, i) =>
+    ({ id: `p${i}`, featured: true, inProgress: true }))]);
+  assert.deepEqual([0, 1, 2, 3, 4].map((n) => rows(n).map((c) => c.perRow)),
+    [[1], [2, 2], [3, 3, 3], [3, 3, 3, 1], [3, 3, 3, 2, 2]]);
+  assert.equal(rows(3).at(-1).project, win);
 });
