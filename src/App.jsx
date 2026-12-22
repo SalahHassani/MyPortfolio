@@ -8,7 +8,7 @@ import {
   PERSONAL_INTERESTS
 } from './data/portfolio';
 import { TECH_STACK, TECH_CATEGORIES } from './data/skills';
-import { PROJECTS, PROJECT_FILTERS } from './data/projects';
+import { PROJECTS, PROJECT_FILTERS, CV_PROJECT_IDS } from './data/projects';
 import { TIMELINE_ITEMS } from './data/timeline';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -24,6 +24,7 @@ import ProjectModal from './components/projects/ProjectModal';
 import CvModal from './components/common/CvModal';
 import Footer from './components/layout/Footer';
 
+const CV_PROJECTS = CV_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id));
 const SECTION_IDS = ["about", "stack", "profile-visualizations", "achievements", "projects", "experience", "interests", "contact"];
 const REVEAL_SECTION_IDS = ["stack", "profile-visualizations", "projects", "experience", "interests", "contact"];
 
@@ -234,7 +235,7 @@ export default function App() {
         personal={PERSONAL_INFO}
         timeline={TIMELINE_ITEMS}
         languages={LANGUAGES}
-        projects={PROJECTS}
+        projects={CV_PROJECTS}
       />
     </div>
   );

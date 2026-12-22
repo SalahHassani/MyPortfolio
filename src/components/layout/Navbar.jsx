@@ -115,7 +115,8 @@ export default function Navbar({
             className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs font-mono font-medium bg-[#182B49] hover:bg-[#3867F5] text-white transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3867F5]"
           >
             <FileText className="w-3.5 h-3.5 text-[#F07845]" />
-            <span>View / Print CV</span>
+            <span className="sm:hidden">CV</span>
+            <span className="hidden sm:inline">View / Print CV</span>
           </button>
 
           <button

@@ -7,7 +7,8 @@ export const TIMELINE_ITEMS = [
     role: "Research Engineer",
     organization: "QuantSingularity",
     websiteUrl: "https://github.com/QuantSingularity",
-    period: "Present",
+    period: "December 2026 – Present",
+    location: "Part-time · Remote",
     impactTags: ["Python", "Machine Learning", "Quantitative Finance"],
     summary: "I turn research questions into reproducible Python experiments and test machine learning models for quantitative finance.",
     highlights: [
@@ -25,7 +26,8 @@ export const TIMELINE_ITEMS = [
     role: "Co-Founder · Digital Operations & Technology",
     organization: "SchengeN Routes",
     websiteUrl: "https://schengen-routes.vercel.app",
-    period: "Present",
+    period: "September 2026 – Present",
+    location: "Hybrid",
     impactTags: ["Next.js", "TypeScript", "PostgreSQL", "Docker", "Vercel"],
     summary: "I lead technology and digital operations for a European travel and relocation startup I co-founded with two partners.",
     highlights: [
@@ -83,12 +85,12 @@ export const TIMELINE_ITEMS = [
     period: "September 2022 – August 2025",
     location: "Budapest, Hungary",
     badge: "GPA: 4.22 / 5.00 • Stipendium Hungaricum",
-    impactTags: ["GPA 4.22/5.00", "Stipendium Hungaricum Scholar", "Algorithms & AI", "Cardiac CV Thesis"],
+    impactTags: ["GPA 4.22/5.00", "Stipendium Hungaricum Scholar", "Algorithms & AI", "Generative AI Thesis"],
     summary: "Graduated with a 4.22/5.00 GPA as a recipient of the prestigious Stipendium Hungaricum Scholarship.",
     highlights: [
       "Awarded the full Stipendium Hungaricum Scholarship for academic excellence.",
       "Built a strong theoretical and practical foundation in algorithms, data structures, OOP, databases, and artificial intelligence.",
-      "Completed Bachelor's Thesis on Transformer-Based Cardiac Image Segmentation alongside hands-on ML, computer vision, and full-stack software projects."
+      "Completed Bachelor's Thesis on consistent comic generation with Stable Diffusion alongside hands-on ML, computer vision, and full-stack software projects."
     ]
   }
 ];

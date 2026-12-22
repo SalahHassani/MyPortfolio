@@ -160,12 +160,12 @@ export const PROJECTS = [
   {
     id: "cardiac-segmentation",
     title: "Transformer-Based Cardiac Image Segmentation",
-    subtitle: "Bachelor's Thesis | Deep Learning | Medical Image Analysis",
+    subtitle: "Deep Learning | Medical Image Analysis",
     categories: ["AI & Deep Learning", "Computer Vision"],
     featured: false,
     inProgress: false,
     shortDesc: "Investigated modern Transformer-based deep learning architectures for automated anatomical structure segmentation on cardiac catheterization image datasets.",
-    fullDesc: "Completed as my B.Sc. Computer Science Thesis at Eötvös Loránd University (ELTE). Evaluated Vision Transformer and hybrid encoder-decoder architectures on complex cardiac catheterization imagery to accurately delineate critical anatomical structures under clinical imaging noise.",
+    fullDesc: "Evaluated Vision Transformer and hybrid encoder-decoder architectures on complex cardiac catheterization imagery to accurately delineate critical anatomical structures under clinical imaging noise.",
     tech: ["Python", "PyTorch", "Computer Vision", "Deep Learning"],
     githubUrl: null,
     liveUrl: null,
@@ -175,12 +175,12 @@ export const PROJECTS = [
       "Evaluated mask accuracy quantitatively using Dice Similarity Coefficient (DSC), Intersection over Union (IoU), and Hausdorff Distance",
       "Analyzed boundary precision and spatial consistency across varying contrast conditions"
     ],
-    metrics: "B.Sc. Thesis • Dice, IoU & Hausdorff Metrics"
+    metrics: "Dice, IoU & Hausdorff Metrics"
   },
   {
     id: "comic-generation",
     title: "Web-Based Automated Comic Generation",
-    subtitle: "Generative AI | Stable Diffusion",
+    subtitle: "Bachelor's Thesis at ELTE | Generative AI | Stable Diffusion",
     categories: ["Generative AI", "Full-Stack & AI", "Computer Vision"],
     featured: false,
     inProgress: false,
@@ -195,7 +195,7 @@ export const PROJECTS = [
       "Implemented user authentication, Role-Based Access Control (RBAC), and per-user generation history",
       "Built automated multi-panel layout composition and one-click PDF export functionality"
     ],
-    metrics: "Stable Diffusion v1.5 • RBAC & PDF Export"
+    metrics: "B.Sc. Thesis • Stable Diffusion v1.5"
   },
   {
     id: "ai-coding-mentor",
@@ -315,7 +315,7 @@ export const PROJECTS = [
   },
   {
     id: "schengen-routes",
-    title: "Schengen Routes",
+    title: "SchengeN Routes",
     subtitle: "European Mobility & Visa Advisory Web Platform | Next.js, TypeScript & PostgreSQL",
     categories: ["Full-Stack & Web", "Backend & Data"],
     featured: false,
@@ -355,6 +355,18 @@ export const PROJECTS = [
     ],
     metrics: "6-HOUR HACKATHON BUILD • 100% LOCAL BY DEFAULT"
   }
+];
+
+// The projects shown on the CV, in order
+export const CV_PROJECT_IDS = [
+  "memory-engine",
+  "costramesh",
+  "flowlet",
+  "alphamind",
+  "skyvision",
+  "comic-generation",
+  "human-ai-decision-platform",
+  "privacy-avatar"
 ];
 
 export const PROJECT_FILTERS = [

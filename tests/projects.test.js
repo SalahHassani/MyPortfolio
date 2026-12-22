@@ -1,13 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PROJECTS, PROJECT_FILTERS } from '../src/data/projects.js';
+import { PROJECTS, PROJECT_FILTERS, CV_PROJECT_IDS } from '../src/data/projects.js';
 import { filterProjects } from '../src/utils/projectFilters.js';
 
 test('All includes every project and recent additions are searchable', () => {
   assert.deepEqual(filterProjects(PROJECTS, 'All', ''), PROJECTS);
-  for (const title of ['Schengen Routes', 'Privacy Avatar', 'SkyVision']) {
+  for (const title of ['SchengeN Routes', 'Privacy Avatar', 'SkyVision']) {
     assert.ok(filterProjects(PROJECTS, 'All', title).some(p => p.title === title), title);
   }
+});
+
+test('every CV project exists', () => {
+  for (const id of CV_PROJECT_IDS) assert.ok(PROJECTS.some(p => p.id === id), id);
 });
 
 test('Hackathon filters reflect project flags', () => {

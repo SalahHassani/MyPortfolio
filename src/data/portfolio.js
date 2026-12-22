@@ -12,7 +12,7 @@ export const PERSONAL_INFO = {
     "AI, Computer Vision & Generative AI Researcher",
     "Python, FastAPI, TypeScript & Java/Spring Boot Engineer"
   ],
-  bio: "Computer Science graduate (ELTE, Stipendium Hungaricum Scholar) and current M.Sc. Data Science student at Freie Universität Berlin. Combining backend and full-stack software engineering experience (Java, Spring Boot, FastAPI, TypeScript) with applied AI/ML research across Transformer-based medical image segmentation, Stable Diffusion pipelines, LLM-powered coding education tools, and data engineering workflows.",
+  bio: "M.Sc. Data Science student at Freie Universität Berlin with a B.Sc. in Computer Science from ELTE (Stipendium Hungaricum Scholar). I work as a Research Engineer at QuantSingularity and co-founded SchengeN Routes. My projects span local-first AI, agent platforms, computer vision and generative AI, backed by full-stack experience in Python, FastAPI, TypeScript and Java/Spring Boot.",
   location: "Berlin, Germany",
   university: "Freie Universität Berlin",
   currentBuild: "Memory Engine, CostraMesh & Flowlet (Active Development)",
@@ -50,10 +50,10 @@ export const GITHUB_HIGHLIGHTS = {
       lang: "Python / React"
     },
     {
-      name: "Cardiac-Image-Segmentation",
+      name: "Comic Generation",
       status: "B.Sc. Thesis",
-      desc: "Transformer-based medical image segmentation evaluated with Dice, IoU & Hausdorff Distance.",
-      lang: "Python / PyTorch"
+      desc: "Turns written stories into comic panels with consistent characters.",
+      lang: "Python / Stable Diffusion"
     }
   ]
 };
@@ -72,7 +72,7 @@ export const ACADEMIC_INTERESTS = [
 export const LANGUAGES = [
   { name: "English", level: "C1 — Fluent / Academic", percent: 94, badge: "C1" },
   { name: "Urdu", level: "C1 — Fluent", percent: 94, badge: "C1" },
-  { name: "Brahui (Brovi)", level: "C1 — Fluent", percent: 94, badge: "C1" },
+  { name: "Brahui (Brohi)", level: "Native — Mother Tongue", percent: 100, badge: "Native" },
   { name: "Hindi", level: "B2 — Upper Intermediate", percent: 78, badge: "B2" },
   { name: "German", level: "A1 — Beginner (Studying in Berlin)", percent: 26, badge: "A1" }
 ];
