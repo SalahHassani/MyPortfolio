@@ -7,7 +7,6 @@ export const PERSONAL_INFO = {
   brandTag: "SH.dev",
   headline: "M.Sc. Data Science Student | AI & Machine Learning | Full-Stack Software Engineer",
   roles: [
-    "Currently Building: Memory Engine, CostraMesh & Flowlet",
     "M.Sc. Data Science Student @ Freie Universität Berlin",
     "AI, Computer Vision & Generative AI Researcher",
     "Python, FastAPI, TypeScript & Java/Spring Boot Engineer"
@@ -15,7 +14,6 @@ export const PERSONAL_INFO = {
   bio: "M.Sc. Data Science student at Freie Universität Berlin with a B.Sc. in Computer Science from ELTE (Stipendium Hungaricum Scholar). I work as a Research Engineer at QuantSingularity and co-founded SchengeN Routes. My projects span local-first AI, agent platforms, computer vision and generative AI, backed by full-stack experience in Python, FastAPI, TypeScript and Java/Spring Boot.",
   location: "Berlin, Germany",
   university: "Freie Universität Berlin",
-  currentBuild: "Memory Engine, CostraMesh & Flowlet (Active Development)",
   availability: "Open to AI / ML & Software Engineering Roles (Berlin / Remote)",
   email: "salau02@zedat.fu-berlin.de",
   phone: "+49 152 0676 2522",

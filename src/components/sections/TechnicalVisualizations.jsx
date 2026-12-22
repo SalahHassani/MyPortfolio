@@ -4,6 +4,7 @@ import {
   getSkillCategoryCounts,
   getProjectCategoryCounts
 } from '../../utils/profileStats';
+import { isFeatured } from '../../utils/projectCategories';
 
 export default function TechnicalVisualizations({
   techStack,
@@ -60,7 +61,7 @@ export default function TechnicalVisualizations({
     x: 14 + index * 272 / Math.max(1, projectStats.length - 1),
     y: 121 - 100 * count / maxProjectCount
   }));
-  const featuredCount = projects.filter((p) => p.featured).length;
+  const featuredCount = projects.filter(isFeatured).length;
   const inProgressCount = projects.filter((p) => p.inProgress).length;
 
   return (

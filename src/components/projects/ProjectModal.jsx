@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { X, Star, Sparkle, Globe, Github, Trophy } from 'lucide-react';
-import { getCategories } from '../../utils/projectCategories';
+import { getCategories, isFeatured } from '../../utils/projectCategories';
 
 export default function ProjectModal({ project, onClose }) {
   const closeButtonRef = useRef(null);
@@ -51,7 +51,7 @@ export default function ProjectModal({ project, onClose }) {
                   In Progress
                 </span>
               )}
-              {project.featured && (
+              {isFeatured(project) && (
                 <span className="inline-flex items-center gap-1 text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-[#3867F5]/10 text-[#3867F5] border border-[#3867F5]/25">
                   <Star className="w-3 h-3" />
                   Featured

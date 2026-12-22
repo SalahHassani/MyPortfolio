@@ -6,10 +6,15 @@ export function getCategories(project) {
   return project.category ? [project.category] : [];
 }
 
+// Work in progress and hackathon wins are featured automatically
+export function isFeatured(project) {
+  return !!(project.inProgress || project.hackathonWin);
+}
+
 // Filters that are not categories but flags on the project
 export const SPECIAL_FILTERS = {
   All: () => true,
-  Featured: (p) => !!p.featured,
+  Featured: isFeatured,
   "In Progress": (p) => !!p.inProgress,
   Hackathons: (p) => !!p.hackathon,
   "Hackathon Wins": (p) => !!p.hackathonWin

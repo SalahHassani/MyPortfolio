@@ -3,7 +3,7 @@ import { FolderGit2, Search, X, Star, RotateCcw } from 'lucide-react';
 import ProjectCard from '../projects/ProjectCard';
 import { layoutFeatured } from '../../utils/featuredLayout';
 import { filterProjects } from '../../utils/projectFilters';
-import { matchesProjectFilter } from '../../utils/projectCategories';
+import { isFeatured, matchesProjectFilter } from '../../utils/projectCategories';
 
 export default function Projects({
   projects,
@@ -29,7 +29,7 @@ export default function Projects({
     activeProjectFilter !== "All" || projectSearchQuery.trim().length > 0;
 
   const filteredProjects = useMemo(() => {
-    if (!hasActiveProjectQuery) return projects.filter(project => !project.featured);
+    if (!hasActiveProjectQuery) return projects.filter((p) => !isFeatured(p));
     return filterProjects(projects, activeProjectFilter, projectSearchQuery);
   }, [projects, activeProjectFilter, projectSearchQuery, hasActiveProjectQuery]);
 

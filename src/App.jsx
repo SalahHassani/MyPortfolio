@@ -9,6 +9,7 @@ import {
 } from './data/portfolio';
 import { TECH_STACK, TECH_CATEGORIES } from './data/skills';
 import { PROJECTS, PROJECT_FILTERS, CV_PROJECT_IDS } from './data/projects';
+import { getCvProjects, joinNames } from './utils/featuredLayout';
 import { TIMELINE_ITEMS } from './data/timeline';
 import { useScrollProgress } from './hooks/useScrollProgress';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -24,7 +25,12 @@ import ProjectModal from './components/projects/ProjectModal';
 import CvModal from './components/common/CvModal';
 import Footer from './components/layout/Footer';
 
-const CV_PROJECTS = CV_PROJECT_IDS.map((id) => PROJECTS.find((p) => p.id === id));
+const CV_PROJECTS = getCvProjects(PROJECTS, CV_PROJECT_IDS);
+const CURRENT_PROJECTS = PROJECTS.filter((p) => p.inProgress);
+const CURRENT_NAMES = joinNames(CURRENT_PROJECTS.map((p) => p.title));
+const PERSONAL = CURRENT_NAMES
+  ? { ...PERSONAL_INFO, roles: [`Currently Building: ${CURRENT_NAMES}`, ...PERSONAL_INFO.roles] }
+  : PERSONAL_INFO;
 const SECTION_IDS = ["about", "stack", "profile-visualizations", "achievements", "projects", "experience", "interests", "contact"];
 const REVEAL_SECTION_IDS = ["stack", "profile-visualizations", "projects", "experience", "interests", "contact"];
 
@@ -169,7 +175,9 @@ export default function App() {
 
       <main>
         <Hero
-          personal={PERSONAL_INFO}
+          personal={PERSONAL}
+          currentProjects={CURRENT_PROJECTS}
+          currentNames={CURRENT_NAMES}
           githubHighlights={GITHUB_HIGHLIGHTS}
           projectCount={PROJECTS.length}
           profilePicSrc={PROFILE_PIC_SRC}

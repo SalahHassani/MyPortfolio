@@ -15,6 +15,8 @@ import {
 
 export default function Hero({
   personal,
+  currentProjects,
+  currentNames,
   githubHighlights,
   projectCount,
   profilePicSrc,
@@ -62,6 +64,7 @@ export default function Hero({
                 <span>{personal.university}</span>
               </div>
 
+              {currentNames && (
               <button
                 onClick={() => onScrollToSection("projects")}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F07845]/10 border border-[#F07845]/30 text-[#C2410C] text-xs font-mono font-medium hover:bg-[#F07845]/15 transition-colors"
@@ -69,6 +72,7 @@ export default function Hero({
                 <Zap className="w-3.5 h-3.5 text-[#F07845]" />
                 <span>See what I'm building</span>
               </button>
+              )}
             </div>
 
             <div className="space-y-3">
@@ -236,21 +240,23 @@ export default function Hero({
                 </div>
               </div>
 
+              {currentNames && (
               <div className="mt-5 p-4 rounded-xl bg-white/[0.07] border border-white/15">
                 <div className="flex items-center justify-between text-xs font-mono mb-1.5">
                   <span className="inline-flex items-center gap-1.5 text-[#F07845] font-semibold">
                     <span className="w-2 h-2 rounded-full bg-[#F07845]" />
                     CURRENTLY BUILDING
                   </span>
-                  <span className="text-slate-300">2026</span>
+                  <span className="text-slate-300">{new Date().getFullYear()}</span>
                 </div>
                 <h3 className="text-sm font-bold text-white">
-                  Memory Engine, CostraMesh &amp; Flowlet
+                  {currentNames}
                 </h3>
                 <p className="text-xs text-slate-200 mt-1 leading-relaxed">
-                  A private desktop journal with local AI, a shared workspace for people and AI agents, and an embedded finance platform.
+                  {currentProjects.map((p) => p.subtitle.split(" · ").at(-1)).join(" • ")}
                 </p>
               </div>
+              )}
 
               <div className="mt-5">
                 <div className="flex items-center justify-between text-xs font-mono text-slate-300 mb-2.5">

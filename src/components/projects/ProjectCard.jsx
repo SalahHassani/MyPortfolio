@@ -9,7 +9,7 @@ import {
   Trophy
 } from 'lucide-react';
 
-import { getCategories } from '../../utils/projectCategories';
+import { getCategories, isFeatured } from '../../utils/projectCategories';
 
 // Width of a featured card in the six-column row, by how many share the row
 const FEATURED_SPAN = {
@@ -171,7 +171,7 @@ export default function ProjectCard({
       className={`surface-card surface-card-interactive rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3867F5] ${
         project.inProgress
           ? "border-t-4 border-t-[#F07845]"
-          : project.featured
+          : isFeatured(project)
           ? "border-t-4 border-t-[#3867F5]"
           : ""
       }`}
@@ -204,7 +204,7 @@ export default function ProjectCard({
                   In Progress
                 </span>
               )}
-              {project.featured && !project.inProgress && (
+              {isFeatured(project) && !project.inProgress && (
                 <span className="inline-flex items-center gap-1 text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#3867F5]/10 text-[#3867F5] border border-[#3867F5]/25">
                   <Star className="w-3 h-3" />
                   Featured
